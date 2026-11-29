@@ -11,4 +11,4 @@
 
 - 다크/라이트 모드, 한국어/English 전환
 - 데이터는 기기(localStorage)에 먼저 저장되고, 로그인 시에만 클라우드와 합쳐져요.
-- 배포: Netlify (`_redirects`로 Firebase 로그인 같은 주소 처리)
+- 배포: GitHub Pages (https://jonghun9982-crypto.github.io/smokes/)
