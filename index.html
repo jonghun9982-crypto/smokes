@@ -251,63 +251,334 @@
         html.light .gaopt small { color: #78716c; }
         html.light .gaopt input { background: #d6d3d1; }
         html.light .gaopt input:checked { background: #0d9488; }
+
+        /* ===== P12: Left slide settings drawer, guest banner, modals (Work Reporter v32 standard) ===== */
+        .hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .hdr-ham {
+            width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px;
+            border: 1px solid #3f3f46; background: #27272a; color: #f4f4f5;
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: background .15s, border-color .15s;
+        }
+        .hdr-ham:hover { background: #3f3f46; }
+        .hdr-ham:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+        .hdr-ham svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+        html.light .hdr-ham { background: #fff; border-color: #d6d3d1; color: #1c1917; }
+        html.light .hdr-ham:hover { background: #f5f5f4; }
+
+        /* Guest status bar & loading bar */
+        .sm-sbar {
+            margin: 0 24px 16px; padding: 10px 12px; border-radius: 16px;
+            background: #27272a; border: 1px solid #3f3f46;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+        }
+        .sm-sbar.hidden { display: none !important; }
+        .sm-sbar-msg { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 160px; }
+        .sm-sbar-dot { width: 8px; height: 8px; border-radius: 50%; background: #14b8a6; flex: 0 0 8px; }
+        .sm-sbar-dot.amber { background: #f59e0b; }
+        .sm-sbar-txt { min-width: 0; }
+        .sm-sbar-txt b { display: block; font-size: 13px; font-weight: 700; color: #f4f4f5; line-height: 1.3; }
+        .sm-sbar-txt small { display: block; font-size: 11px; color: #a1a1aa; line-height: 1.35; }
+        .sm-sbar-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .sm-sbtn {
+            min-height: 32px; padding: 0 11px; border-radius: 10px;
+            border: 1px solid #52525b; background: #18181b; color: #f4f4f5;
+            font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+        }
+        .sm-sbtn:hover { background: #3f3f46; }
+        .sm-sbtn.on { border-color: #14b8a6; background: rgba(20, 184, 166, 0.16); color: #5eead4; }
+        .sm-sbtn.pri { border-color: #0d9488; background: #0d9488; color: #fff; }
+        .sm-sbtn.pri:hover { background: #0f766e; }
+        html.light .sm-sbar { background: #fff; border-color: #e7e5e4; }
+        html.light .sm-sbar-txt b { color: #1c1917; }
+        html.light .sm-sbar-txt small { color: #78716c; }
+        html.light .sm-sbtn { background: #f5f5f4; border-color: #d6d3d1; color: #1c1917; }
+        html.light .sm-sbtn.on { border-color: #0d9488; background: rgba(13, 148, 136, 0.1); color: #0f766e; }
+        html.light .sm-sbtn.pri { border-color: #0d9488; background: #0d9488; color: #fff; }
+
+        /* Left Slide Settings Drawer */
+        .st-bg {
+            position: fixed; inset: 0; z-index: 90; background: rgba(0, 0, 0, 0.52);
+            opacity: 0; pointer-events: none; transition: opacity .22s ease;
+        }
+        .st-bg.open { opacity: 1; pointer-events: auto; }
+        .st-drawer {
+            position: fixed; top: 0; bottom: 0; left: 0; z-index: 91;
+            width: min(88vw, 380px); max-width: 100vw;
+            background: #18181b; color: #f4f4f5;
+            border-right: 1px solid #27272a;
+            display: flex; flex-direction: column;
+            transform: translateX(-102%); transition: transform .24s cubic-bezier(.22, 1, .36, 1);
+            box-shadow: 12px 0 36px rgba(0, 0, 0, 0.45);
+        }
+        .st-drawer.open { transform: translateX(0); }
+        html.light .st-drawer { background: #f5f5f4; color: #1c1917; border-right-color: #e7e5e4; box-shadow: 12px 0 36px rgba(28, 25, 23, 0.16); }
+
+        .st-banner {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 14px;
+            background: linear-gradient(135deg, #134e4a 0%, #18181b 100%);
+            border-bottom: 1px solid #27272a; flex: 0 0 auto;
+        }
+        html.light .st-banner {
+            background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+            border-bottom-color: #e7e5e4; color: #fff;
+        }
+        .st-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .st-mark {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: rgba(255, 255, 255, 0.14); color: #fff;
+            display: inline-flex; align-items: center; justify-content: center; flex: 0 0 34px;
+        }
+        .st-mark svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .st-btxt b { display: block; font-size: 16px; font-weight: 700; color: #fff; line-height: 1.2; }
+        .st-btxt small { display: block; font-size: 11px; color: rgba(255, 255, 255, 0.78); margin-top: 2px; }
+        .st-bx {
+            width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.1); color: #fff;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 34px;
+        }
+        .st-bx:hover { background: rgba(255, 255, 255, 0.2); }
+
+        .st-body { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 14px 20px; }
+        .st-search {
+            position: sticky; top: 0; z-index: 3; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px;
+            background: #27272a; border: 1px solid #3f3f46; border-radius: 12px; padding: 0 10px; height: 40px;
+        }
+        .st-search svg { width: 16px; height: 16px; color: #a1a1aa; flex: 0 0 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .st-search input {
+            flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: #f4f4f5;
+            font-size: 14px; outline: none;
+        }
+        .st-search input::placeholder { color: #71717a; }
+        .st-qclr {
+            width: 24px; height: 24px; border: 0; border-radius: 50%; background: #3f3f46; color: #e4e4e7;
+            font-size: 13px; cursor: pointer; display: none; align-items: center; justify-content: center;
+        }
+        .st-qclr.show { display: inline-flex; }
+        html.light .st-search { background: #fff; border-color: #d6d3d1; }
+        html.light .st-search input { color: #1c1917; }
+        html.light .st-qclr { background: #e7e5e4; color: #44403c; }
+
+        .st-grp { margin-bottom: 14px; }
+        .st-grp.hidden { display: none; }
+        .st-glbl { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #a1a1aa; padding: 0 6px 6px; text-transform: uppercase; }
+        html.light .st-glbl { color: #78716c; }
+        .st-list { background: #27272a; border: 1px solid #3f3f46; border-radius: 16px; overflow: hidden; }
+        html.light .st-list { background: #fff; border-color: #e7e5e4; }
+
+        .st-row {
+            width: 100%; display: flex; align-items: center; gap: 12px;
+            padding: 12px 14px; border: 0; background: transparent; color: inherit;
+            text-align: left; cursor: pointer; text-decoration: none;
+            border-bottom: 1px solid #3f3f46; transition: background .12s;
+        }
+        .st-row:last-child { border-bottom: 0; }
+        .st-row:hover { background: rgba(255, 255, 255, 0.05); }
+        .st-row.hidden { display: none; }
+        html.light .st-row { border-bottom-color: #e7e5e4; }
+        html.light .st-row:hover { background: #f5f5f4; }
+        .st-ic {
+            width: 20px; height: 20px; flex: 0 0 20px; color: #a1a1aa;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .st-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+        html.light .st-ic { color: #57534e; }
+        .st-rlbl { flex: 1 1 auto; min-width: 0; }
+        .st-rlbl b { display: block; font-size: 14px; font-weight: 600; color: #f4f4f5; line-height: 1.3; }
+        .st-rlbl small { display: block; font-size: 12px; color: #a1a1aa; margin-top: 1px; line-height: 1.3; }
+        html.light .st-rlbl b { color: #1c1917; }
+        html.light .st-rlbl small { color: #78716c; }
+        .st-val { font-size: 12px; color: #a1a1aa; white-space: nowrap; }
+        .st-chv { font-size: 16px; color: #71717a; line-height: 1; }
+        html.light .st-val, html.light .st-chv { color: #78716c; }
+
+        .st-empty { text-align: center; padding: 28px 12px; font-size: 13px; color: #a1a1aa; display: none; }
+        .st-empty.show { display: block; }
+
+        /* Subview inside drawer */
+        .st-sub { display: none; }
+        .st-sub.open { display: block; }
+        .st-home.hidden { display: none; }
+        .st-subbar {
+            position: sticky; top: 0; z-index: 3;
+            display: flex; align-items: center; gap: 8px;
+            padding: 2px 0 12px; margin-bottom: 10px;
+            background: #18181b; border-bottom: 1px solid #27272a;
+        }
+        html.light .st-subbar { background: #f5f5f4; border-bottom-color: #e7e5e4; }
+        .st-back {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 6px 10px; border-radius: 10px; border: 1px solid #3f3f46;
+            background: #27272a; color: #f4f4f5; font-size: 13px; font-weight: 600; cursor: pointer;
+        }
+        .st-back:hover { background: #3f3f46; }
+        html.light .st-back { background: #fff; border-color: #d6d3d1; color: #1c1917; }
+        .st-sub-title { font-size: 15px; font-weight: 700; color: #f4f4f5; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        html.light .st-sub-title { color: #1c1917; }
+
+        .st-panel { display: none; }
+        .st-panel.on { display: block; }
+        .st-card {
+            background: #27272a; border: 1px solid #3f3f46; border-radius: 16px;
+            padding: 14px; margin-bottom: 12px;
+        }
+        html.light .st-card { background: #fff; border-color: #e7e5e4; }
+        .st-card h4 { font-size: 13px; font-weight: 700; color: #e4e4e7; margin: 0 0 10px; }
+        html.light .st-card h4 { color: #1c1917; }
+        .st-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .st-seg button {
+            min-height: 40px; border-radius: 12px; border: 1px solid #3f3f46;
+            background: #18181b; color: #d4d4d8; font-size: 13px; font-weight: 600; cursor: pointer;
+        }
+        .st-seg button.on { border-color: #14b8a6; background: rgba(20, 184, 166, 0.16); color: #5eead4; }
+        html.light .st-seg button { background: #f5f5f4; border-color: #d6d3d1; color: #44403c; }
+        html.light .st-seg button.on { border-color: #0d9488; background: rgba(13, 148, 136, 0.12); color: #0f766e; }
+
+        .st-btn-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        .st-act-btn {
+            width: 100%; min-height: 42px; padding: 10px 12px; border-radius: 12px;
+            border: 1px solid #3f3f46; background: #18181b; color: #f4f4f5;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .st-act-btn:hover { background: #3f3f46; }
+        .st-act-btn.pri { border-color: #0d9488; background: #0d9488; color: #fff; }
+        .st-act-btn.pri:hover { background: #0f766e; }
+        html.light .st-act-btn { background: #f5f5f4; border-color: #d6d3d1; color: #1c1917; }
+        html.light .st-act-btn:hover { background: #e7e5e4; }
+        html.light .st-act-btn.pri { border-color: #0d9488; background: #0d9488; color: #fff; }
+
+        .st-leg-item {
+            padding: 10px; border-radius: 12px; background: #18181b; border: 1px solid #3f3f46;
+            margin-top: 8px;
+        }
+        html.light .st-leg-item { background: #f5f5f4; border-color: #e7e5e4; }
+        .st-leg-item b { display: block; font-size: 13px; color: #f4f4f5; }
+        .st-leg-item small { display: block; font-size: 11px; color: #a1a1aa; margin-top: 2px; }
+        html.light .st-leg-item b { color: #1c1917; }
+        html.light .st-leg-item small { color: #78716c; }
+        .st-leg-acts { display: flex; gap: 6px; margin-top: 8px; }
+        .st-leg-acts button {
+            flex: 1 1 auto; min-height: 34px; border-radius: 10px; font-size: 12px; font-weight: 600;
+            border: 1px solid #3f3f46; background: #27272a; color: #f4f4f5; cursor: pointer;
+        }
+        html.light .st-leg-acts button { background: #fff; border-color: #d6d3d1; color: #1c1917; }
+
+        /* Fixed bottom footer in drawer */
+        .st-foot {
+            flex: 0 0 auto; padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+            background: #18181b; border-top: 1px solid #27272a;
+        }
+        html.light .st-foot { background: #fff; border-top-color: #e7e5e4; }
+        .st-gbtn {
+            width: 100%; min-height: 44px; padding: 0 14px; border-radius: 12px;
+            border: 1px solid #d4d4d8; background: #fff; color: #18181b;
+            font-size: 14px; font-weight: 700; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .st-gbtn:hover { background: #f4f4f5; }
+        .st-fnote { font-size: 11px; color: #a1a1aa; text-align: center; margin-top: 6px; }
+        html.light .st-fnote { color: #78716c; }
+
+        .st-userbar { display: flex; align-items: center; gap: 10px; }
+        .st-uinfo {
+            flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px;
+            background: transparent; border: 0; padding: 0; text-align: left; color: inherit; cursor: pointer;
+        }
+        .st-av {
+            width: 36px; height: 36px; border-radius: 50%; flex: 0 0 36px;
+            background: #0d9488; color: #fff; font-weight: 700; font-size: 14px;
+            display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .st-av img { width: 100%; height: 100%; object-fit: cover; }
+        .st-utxt { min-width: 0; }
+        .st-utxt b { display: block; font-size: 13px; font-weight: 700; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .st-utxt small { display: block; font-size: 11px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        html.light .st-utxt b { color: #1c1917; }
+        html.light .st-utxt small { color: #78716c; }
+        .st-logout {
+            flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 10px;
+            border: 1px solid #52525b; background: #27272a; color: #e4e4e7;
+            font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+        }
+        .st-logout:hover { background: #3f3f46; }
+        html.light .st-logout { background: #f5f5f4; border-color: #d6d3d1; color: #1c1917; }
+
+        /* Login prompt & iOS Safari auth recovery modal */
+        .sm-modal-bg {
+            position: fixed; inset: 0; z-index: 95; background: rgba(0, 0, 0, 0.62);
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .sm-modal-bg.hidden { display: none !important; }
+        .sm-modal {
+            width: 100%; max-width: 356px; border-radius: 22px; padding: 20px;
+            background: #27272a; border: 1px solid #3f3f46; color: #f4f4f5;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+        }
+        html.light .sm-modal { background: #fff; border-color: #e7e5e4; color: #1c1917; }
+        .sm-modal h3 { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+        .sm-modal p { font-size: 13px; color: #a1a1aa; line-height: 1.5; margin: 0 0 14px; }
+        html.light .sm-modal p { color: #57534e; }
+        .sm-modal-acts { display: flex; flex-direction: column; gap: 8px; }
+        .sm-modal-sec {
+            width: 100%; min-height: 42px; border-radius: 12px;
+            border: 1px solid #52525b; background: #18181b; color: #e4e4e7;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+        }
+        html.light .sm-modal-sec { background: #f5f5f4; border-color: #d6d3d1; color: #1c1917; }
     </style>
 </head>
 <body class="bg-zinc-950 text-white">
-    <!-- 선택 로그인 시작 화면 (기본 숨김, 인증 상태 확인 후에만 표시) -->
-    <div id="startScr" class="start-scr" hidden role="dialog" aria-modal="true" aria-labelledby="startTitle">
-        <img src="icon-192.png" alt="">
-        <h1 id="startTitle">Smokes</h1>
-        <p data-i18n="startDesc">로그인은 선택이에요. 여러 기기에서 기록을 동기화하고 싶을 때만 로그인하세요. 로그인하지 않아도 모든 기능을 쓸 수 있어요.</p>
-        <button type="button" id="startLogin" class="gbtn"><i class="fa-brands fa-google"></i> <span data-i18n="startLogin">Google로 로그인</span></button>
-        <button type="button" id="startSkip" class="skip" data-i18n="startSkip">로그인 없이 사용</button>
-    </div>
-    <script>
-    (function () {
-        var SKIP = 'smokingStartSkipped', el = document.getElementById('startScr'), done = false;
-        function hide() { done = true; el.hidden = true; }
-        function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-        function pendingRedirect() { try { return !!sessionStorage.getItem('smokingSyncRedirect'); } catch (e) { return false; } }
-        document.getElementById('startSkip').onclick = function () { try { localStorage.setItem(SKIP, '1'); } catch (e) {} hide(); };
-        // START_LOGIN_FIX_V3: 팝업은 탭 이벤트 안에서 가장 먼저 열어야 Safari가 막지 않음
-        document.getElementById('startLogin').onclick = function () {
-            var started = window.CloudSync ? CloudSync.login() : false;
-            if (started === true) { hide(); return; }
-            if (window.CloudSync) {   // SDK 아직 준비 안 됨: 화면 유지, 준비되면 다시 탭하도록 안내
-                var bt = this; bt.disabled = true; bt.style.opacity = '0.6';
-                var sp = bt.querySelector('span'); if (sp) sp.textContent = L('준비 중… 잠시 후 다시 눌러 주세요', 'Preparing… tap again in a moment');
-                window.addEventListener('sync-ready', function () { bt.disabled = false; bt.style.opacity = ''; if (sp) sp.textContent = L('Google로 로그인', 'Sign in with Google'); }, { once: true });
-                return;
-            }
-            hide(); alert(L('동기화 기능을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', 'Couldn\'t load sync. Please check your internet connection.'));
-        };
-        // 로그인 상태가 되면 언제든 숨김
-        window.addEventListener('sync-auth', function (e) { if (e.detail && e.detail.user) hide(); });
-        if (ls(SKIP) === '1' || ls('smokingSyncEnabled') === '1' || pendingRedirect() || /[?&](apiKey|state)=/.test(location.search + location.hash)) { done = true; return; }
-        // 인증 상태 확인을 최대 3초 기다림. 확인 못 하면(Firebase/CDN 실패) 숨김 유지
-        var t = setTimeout(function () { done = true; }, 3000);
-        window.addEventListener('sync-auth', function (e) {
-            if (done) return; clearTimeout(t);
-            if (!e.detail.user && !pendingRedirect() && ls(SKIP) !== '1') { el.hidden = false; done = true; } else hide();
-        });
-    })();
-    </script>
     <div class="max-w-3xl mx-auto min-h-screen bg-zinc-900 pb-10">
         
         <div id="mig-banner-slot"></div>
         <!-- Header -->
-        <div class="hdr px-6 pt-8 pb-4 flex items-center justify-between">
-            <div>
-                <h1 class="text-3xl font-semibold tracking-tight">Smokes</h1>
-                <p class="text-zinc-500 text-sm" data-i18n="sub">기록 • 분석 • 목표</p>
+        <div class="hdr px-6 pt-8 pb-4 flex items-center justify-between gap-2">
+            <div class="hdr-left">
+                <button type="button" id="menu-btn" class="hdr-ham" onclick="openSettingsDrawer()" aria-label="설정 열기" aria-haspopup="dialog" aria-controls="st-drawer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+                <div>
+                    <h1 class="text-3xl font-semibold tracking-tight leading-tight">Smokes</h1>
+                    <p class="text-zinc-500 text-sm" data-i18n="sub">기록 • 분석 • 목표</p>
+                </div>
             </div>
             <div class="hdr-btns">
-                <button type="button" id="sample-hdr-btn" data-tab="rec" class="hdr-btn hdr-pill" onclick="sampleFromHeader()" aria-label="샘플 데이터 불러오기"><span data-i18n="sampleShort">샘플</span></button>
                 <button type="button" id="theme-btn" class="hdr-btn" aria-label="라이트 모드로 전환">
                     <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
                     <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
                 </button>
                 <button type="button" id="lang-btn" class="hdr-btn" aria-label="Switch to English"><span id="lang-btn-txt">EN</span></button>
+            </div>
+        </div>
+
+        <!-- P12: 비로그인(게스트) 안내 바 (로그인 후 숨김) -->
+        <div id="guest-bar" class="sm-sbar" role="status" aria-live="polite">
+            <div class="sm-sbar-msg">
+                <span class="sm-sbar-dot" aria-hidden="true"></span>
+                <div class="sm-sbar-txt">
+                    <b id="guest-bar-title" data-i18n="guestTitle">로그인 없이 둘러보는 중</b>
+                    <small id="guest-bar-sub" data-i18n="guestSub">기록은 저장되지 않아요</small>
+                </div>
+            </div>
+            <div class="sm-sbar-acts">
+                <button type="button" id="guest-sample-btn" class="sm-sbtn" onclick="toggleGuestSample()" data-i18n="guestSampleShow">예시 데이터 보기</button>
+                <button type="button" id="guest-login-btn" class="sm-sbtn pri" onclick="window.CloudSync ? CloudSync.login() : openSettingsDrawer('cloud')" data-i18n="guestLoginBtn">로그인</button>
+            </div>
+        </div>
+
+        <!-- P12: 로그인 직후 클라우드 우선 다운로드 중 바 -->
+        <div id="cloud-loading-bar" class="sm-sbar hidden" role="status" aria-live="polite">
+            <div class="sm-sbar-msg">
+                <span class="sm-sbar-dot amber" aria-hidden="true"></span>
+                <div class="sm-sbar-txt">
+                    <b data-i18n="cloudLoadingTitle">클라우드 기록 불러오는 중…</b>
+                    <small data-i18n="cloudLoadingSub">내 계정 데이터를 먼저 확인하고 있어요</small>
+                </div>
             </div>
         </div>
 
@@ -497,53 +768,6 @@
             <div id="history-list" class="space-y-[6px] max-h-[260px] overflow-auto"></div>
         </div>
 
-        <!-- 계정 · 클라우드 동기화 (선택) -->
-        <div data-tab="acc" class="px-6 mt-8">
-            <h3 class="text-sm text-zinc-400 mb-2 px-1" data-i18n="hSync">계정 · 동기화 (선택)</h3>
-            <div class="bg-zinc-800 rounded-3xl p-5">
-                <div id="sync-logged-out">
-                    <p class="text-sm text-zinc-400 mb-3" data-i18n="syncDesc">로그인하지 않아도 모든 기능을 쓸 수 있어요. 로그인하면 여러 기기에서 기록을 함께 볼 수 있어요.</p>
-                    <button type="button" onclick="window.CloudSync ? CloudSync.login() : alert(L('동기화 기능을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', 'Couldn\'t load sync. Please check your internet connection.'))" class="w-full py-3 rounded-2xl bg-white text-zinc-900 text-sm font-semibold flex items-center justify-center gap-2">
-                        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
-                        <span data-i18n="syncLogin">구글로 로그인해서 동기화</span>
-                    </button>
-                </div>
-                <div id="sync-logged-in" class="hidden">
-                    <div class="text-sm"><span class="text-zinc-400" data-i18n="acct">계정</span> <span id="sync-email" class="font-semibold break-all"></span></div>
-                    <div class="text-xs text-zinc-400 mt-1"><span data-i18n="lastSync">마지막 동기화:</span> <span id="sync-last">아직 없음</span></div>
-                    <button type="button" onclick="CloudSync.syncNow()" class="mt-3 w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold" data-i18n="syncNow">지금 동기화</button>
-                </div>
-                <p id="sync-status" class="text-xs mt-3 text-zinc-400" aria-live="polite"></p>
-            </div>
-        </div>
-
-        <!-- 데이터 관리 -->
-        <div data-tab="acc" class="px-6 mt-8">
-            <h3 class="text-sm text-zinc-400 mb-2 px-1" data-i18n="hData">데이터 관리</h3>
-            <div class="bg-zinc-800 rounded-3xl p-5 grid grid-cols-2 gap-2">
-                <button onclick="exportToCSV()" class="py-3 rounded-2xl bg-zinc-700 hover:bg-zinc-600 text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-download"></i> <span data-i18n="csvOut">CSV 내보내기</span></button>
-                <button onclick="importCSV()" class="py-3 rounded-2xl bg-zinc-700 hover:bg-zinc-600 text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-upload"></i> <span data-i18n="csvIn">CSV 불러오기</span></button>
-                <button onclick="loadSampleData()" class="py-3 rounded-2xl bg-zinc-700 hover:bg-zinc-600 text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-magic"></i> <span data-i18n="sample">샘플 데이터</span></button>
-                <button onclick="resetAllData()" class="py-3 rounded-2xl bg-zinc-700 hover:bg-red-900/40 text-red-400 text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-trash"></i> <span data-i18n="delAll">전체 삭제</span></button>
-                <button type="button" id="undo-last-btn" onclick="undoLastAction()" hidden class="col-span-2 py-3 rounded-2xl bg-zinc-700 hover:bg-zinc-600 text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-rotate-left"></i> <span>마지막 작업 되돌리기</span></button>
-            </div>
-        </div>
-
-        <!-- FEEDBACK_V12: 의견 보내기 · 로그아웃 · 개인정보 안내 (앱 UI 디자인 팀 시안 /workspace/feedback-design/smokes.html) -->
-        <div data-tab="acc" class="px-6 mt-5">
-            <a id="feedback-link" href="#" target="_blank" rel="noopener" onclick="return openFeedback(event)"
-               class="flex items-center gap-3 min-h-[60px] px-4 py-2.5 bg-zinc-800 rounded-3xl text-white no-underline">
-                <span class="w-9 h-9 shrink-0 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></span>
-                <span class="flex-1 min-w-0"><b class="block text-[15px] font-bold" data-i18n="fbTitle">의견 보내기</b><small class="block text-[13px] text-zinc-400 mt-0.5" data-i18n="fbSub">불편한 점이나 아이디어를 알려 주세요</small></span>
-                <span id="feedback-ext" class="w-[18px] h-[18px] shrink-0 text-emerald-400" aria-label="새 탭에서 열림"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-            </a>
-            <button type="button" id="logout-btn" onclick="CloudSync.logout()" class="hidden block mx-auto mt-3.5 min-h-[44px] px-4 text-[15px] font-semibold text-red-400" data-i18n="logout">로그아웃</button>
-            <details class="mx-2 mt-1.5 text-xs leading-relaxed text-zinc-500 text-center" id="pv">
-                <summary class="cursor-pointer"><span data-i18n="pvShort">기록은 내 기기에 먼저 저장되고, 로그인하면 내 계정에만 백업돼요. 앱 개선을 위해 Google Analytics로 방문 수와 버튼 누른 횟수만 세고, 기록 내용은 모으지 않아요.</span><span class="ml-1 font-bold text-emerald-400 whitespace-nowrap"><span data-i18n="pvMore">자세히</span> <span class="chev inline-block">▾</span></span></summary>
-                <div class="text-left mt-2 p-3.5 rounded-2xl bg-zinc-800 space-y-1.5"><p data-i18n-html="pv1">기록은 먼저 <b>이 기기 안에만</b> 저장돼요. Google로 로그인하면 같은 기록이 <b>내 계정 공간에만</b> 백업되고, 다른 사용자는 볼 수 없어요.</p><p data-i18n-html="pv2">앱 개선을 위해 <b>Google Analytics</b>로 화면 방문과 버튼 사용 횟수만 세요. 이때 쿠키를 써요. 흡연 기록 내용은 보내지 않고, 광고에도 쓰지 않아요.</p><p data-i18n-html="pv3">의견은 Google 폼으로 받아 <b>앱 개선에만</b> 쓰고, 다른 곳에 공유하지 않아요.</p><label class="gaopt" for="gaOpt"><span class="gaopt-t"><b data-i18n="gaOpt">내 기기 분석 제외</b><small data-i18n="gaOptSub">켜 두면 이 기기의 사용 기록은 통계에서 빠져요</small></span><input type="checkbox" id="gaOpt" role="switch"></label></div>
-            </details>
-        </div>
-
     </div>
 
     <!-- P1: 예전 예측 탭 DOM id를 숨겨 유지 -->
@@ -552,16 +776,223 @@
         <span id="prediction-title"></span>
         <canvas id="prediction-chart" width="1" height="1"></canvas>
     </div>
+
+    <!-- P12: 왼쪽 슬라이드 설정 서랍 (Work Reporter v32 표준) -->
+    <div id="st-bg" class="st-bg" onclick="closeSettingsDrawer()" aria-hidden="true"></div>
+    <aside id="st-drawer" class="st-drawer" role="dialog" aria-modal="true" aria-labelledby="st-drawer-title" aria-hidden="true">
+        <div class="st-banner">
+            <div class="st-brand">
+                <span class="st-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3v18M5 12h14"/></svg>
+                </span>
+                <div class="st-btxt">
+                    <b id="st-drawer-title">Smokes</b>
+                    <small data-i18n="stBannerSub">설정 · 계정</small>
+                </div>
+            </div>
+            <button type="button" id="st-close" class="st-bx" onclick="closeSettingsDrawer()" aria-label="설정 닫기">✕</button>
+        </div>
+
+        <div class="st-body">
+            <!-- 서랍 메인 목록 -->
+            <div id="st-home" class="st-home">
+                <div class="st-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                    <input type="search" id="st-q" placeholder="설정 검색" data-i18n-ph="stSearchPh" autocomplete="off" oninput="filterSettingsDrawer(this.value)">
+                    <button type="button" id="st-q-clear" class="st-qclr" onclick="clearSettingsSearch()" aria-label="검색어 지우기">✕</button>
+                </div>
+
+                <div class="st-grp" data-st-grp="account">
+                    <div class="st-glbl" data-i18n="stGrpAcc">계정</div>
+                    <div class="st-list">
+                        <button type="button" class="st-row" data-st-sub="cloud" data-kw="계정 백업 동기화 클라우드 구글 로그인 로그아웃 account sync backup cloud google login" onclick="openSettingsSub('cloud')">
+                            <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.7 8.4 4 4 0 0 0 6.5 19z"/></svg></span>
+                            <span class="st-rlbl"><b data-i18n="stCloud">백업 · 동기화</b><small id="st-cloud-sub" data-i18n="stCloudGuest">로그인 안 됨</small></span>
+                            <span class="st-chv" aria-hidden="true">›</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="st-grp" data-st-grp="app">
+                    <div class="st-glbl" data-i18n="stGrpApp">앱</div>
+                    <div class="st-list">
+                        <button type="button" class="st-row" data-st-sub="display" data-kw="화면 다크 라이트 테마 언어 한국어 영어 display theme dark light language korean english" onclick="openSettingsSub('display')">
+                            <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+                            <span class="st-rlbl"><b data-i18n="stDisplay">화면 · 언어</b><small id="st-display-val">다크 · 한국어</small></span>
+                            <span class="st-chv" aria-hidden="true">›</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="st-grp" data-st-grp="data">
+                    <div class="st-glbl" data-i18n="stGrpData">데이터</div>
+                    <div class="st-list">
+                        <button type="button" class="st-row" data-st-sub="data" data-kw="데이터 관리 csv 업로드 계정 삭제 초기화 data upload import delete reset" onclick="openSettingsSub('data')">
+                            <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+                            <span class="st-rlbl"><b data-i18n="hData">데이터 관리</b><small id="st-data-val" data-i18n="stDataSub">CSV 계정 업로드 · 계정 초기화</small></span>
+                            <span class="st-chv" aria-hidden="true">›</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="st-grp" data-st-grp="info">
+                    <div class="st-glbl" data-i18n="stGrpInfo">정보</div>
+                    <div class="st-list">
+                        <button type="button" class="st-row" data-st-sub="privacy" data-kw="개인정보 분석 통계 제외 ga4 쿠키 privacy analytics optout" onclick="openSettingsSub('privacy')">
+                            <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg></span>
+                            <span class="st-rlbl"><b data-i18n="stPrivacy">개인정보 및 분석</b><small id="st-privacy-val" data-i18n="stPrivacySub">분석 제외 스위치 · 안내</small></span>
+                            <span class="st-chv" aria-hidden="true">›</span>
+                        </button>
+                        <a id="feedback-link" href="#" target="_blank" rel="noopener" onclick="return openFeedback(event)" class="st-row" data-kw="의견 보내기 피드백 문의 feedback contact">
+                            <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></span>
+                            <span class="st-rlbl"><b data-i18n="fbTitle">의견 보내기</b><small data-i18n="fbSub">불편한 점이나 아이디어를 알려 주세요</small></span>
+                            <span id="feedback-ext" class="st-chv" aria-label="새 탭에서 열림">↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div id="st-empty" class="st-empty" data-i18n="stNoMatch">일치하는 설정이 없어요.</div>
+            </div>
+
+            <!-- 서랍 하위 화면 (< 설정) -->
+            <div id="st-sub" class="st-sub">
+                <div class="st-subbar">
+                    <button type="button" id="st-back" class="st-back" onclick="closeSettingsSub()">
+                        <span aria-hidden="true">‹</span> <span data-i18n="stBack">설정</span>
+                    </button>
+                    <span id="st-sub-title" class="st-sub-title"></span>
+                </div>
+
+                <!-- 하위 1: 백업 · 동기화 -->
+                <div id="st-panel-cloud" class="st-panel">
+                    <div class="st-card">
+                        <div id="sync-logged-out">
+                            <p class="text-sm text-zinc-400 mb-3" data-i18n="syncDescV27">Google로 로그인하면 클라우드에 기록이 안전하게 저장되고 여러 기기에서 함께 볼 수 있어요. 비로그인 상태에서는 기기에 저장되지 않아요.</p>
+                            <button type="button" onclick="window.CloudSync ? CloudSync.login() : alert(L('동기화 기능을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', 'Couldn\'t load sync. Please check your internet connection.'))" class="st-gbtn">
+                                <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
+                                <span data-i18n="startLogin">Google로 로그인</span>
+                            </button>
+                        </div>
+                        <div id="sync-logged-in" class="hidden">
+                            <div class="text-sm"><span class="text-zinc-400" data-i18n="acct">계정</span> <span id="sync-email" class="font-semibold break-all"></span></div>
+                            <div class="text-xs text-zinc-400 mt-1"><span data-i18n="lastSync">마지막 동기화:</span> <span id="sync-last">아직 없음</span></div>
+                            <button type="button" onclick="CloudSync.syncNow()" class="st-act-btn pri mt-3" data-i18n="syncNow">지금 동기화</button>
+                        </div>
+                        <p id="sync-status" class="text-xs mt-3 text-zinc-400" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <!-- 하위 2: 화면 · 언어 -->
+                <div id="st-panel-display" class="st-panel">
+                    <div class="st-card">
+                        <h4 data-i18n="stThemeLbl">화면 모드</h4>
+                        <div class="st-seg">
+                            <button type="button" id="st-theme-dark" onclick="setTheme('dark')" data-i18n="stDark">다크</button>
+                            <button type="button" id="st-theme-light" onclick="setTheme('light')" data-i18n="stLight">라이트</button>
+                        </div>
+                    </div>
+                    <div class="st-card">
+                        <h4 data-i18n="stLangLbl">언어</h4>
+                        <div class="st-seg">
+                            <button type="button" id="st-lang-ko" onclick="setLang('ko')">한국어</button>
+                            <button type="button" id="st-lang-en" onclick="setLang('en')">English</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 하위 3: 데이터 관리 -->
+                <div id="st-panel-data" class="st-panel">
+                    <div class="st-card">
+                        <h4 data-i18n="hData">데이터 관리</h4>
+                        <div class="st-btn-grid">
+                            <button type="button" id="csv-upload-btn" onclick="importCSV()" class="st-act-btn pri"><i class="fa-solid fa-upload"></i> <span data-i18n="csvUploadAcct">CSV 업로드 (계정에 추가)</span></button>
+                            <p class="text-xs text-zinc-400 px-1" data-i18n="csvUploadHelp">CSV 파일의 기록 중 계정에 없는 새 기록만 추가하고, 겹치는 기록은 자동으로 건너뛰어요.</p>
+                            <button type="button" id="acct-clear-btn" onclick="resetAllData()" class="st-act-btn"><i class="fa-solid fa-trash"></i> <span data-i18n="delAllAcct">계정 기록 전체 삭제</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 하위 4: 개인정보 및 분석 -->
+                <div id="st-panel-privacy" class="st-panel">
+                    <div class="st-card">
+                        <label class="gaopt" style="margin-top:0;padding-top:0;border-top:0" for="gaOpt">
+                            <span class="gaopt-t">
+                                <b data-i18n="gaOpt">내 기기 분석 제외</b>
+                                <small data-i18n="gaOptSub">켜 두면 이 기기의 사용 기록은 통계에서 빠져요</small>
+                            </span>
+                            <input type="checkbox" id="gaOpt" role="switch">
+                        </label>
+                    </div>
+                    <div class="st-card text-xs leading-relaxed text-zinc-400 space-y-2">
+                        <p data-i18n-html="pv1V27">Google로 로그인하면 기록이 <b>내 계정 공간에만</b> 저장·동기화되고, 다른 사용자는 볼 수 없어요. 로그인하지 않으면 이 기기에 기록을 저장하지 않아요.</p>
+                        <p data-i18n-html="pv2">앱 개선을 위해 <b>Google Analytics</b>로 화면 방문과 버튼 사용 횟수만 세요. 이때 쿠키를 써요. 흡연 기록 내용은 보내지 않고, 광고에도 쓰지 않아요.</p>
+                        <p data-i18n-html="pv3">의견은 Google 폼으로 받아 <b>앱 개선에만</b> 쓰고, 다른 곳에 공유하지 않아요.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 서랍 하단 고정 바 -->
+        <div class="st-foot">
+            <div id="st-foot-guest">
+                <button type="button" class="st-gbtn" onclick="window.CloudSync ? CloudSync.login() : openSettingsSub('cloud')">
+                    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
+                    <span data-i18n="startLogin">Google로 로그인</span>
+                </button>
+                <div class="st-fnote" data-i18n="stFootNote">로그인하면 기록이 안전하게 저장돼요.</div>
+            </div>
+            <div id="st-foot-user" class="st-userbar hidden">
+                <button type="button" class="st-uinfo" onclick="openSettingsSub('cloud')">
+                    <span id="st-av" class="st-av">U</span>
+                    <span class="st-utxt">
+                        <b id="st-uname"></b>
+                        <small id="st-usync"></small>
+                    </span>
+                </button>
+                <button type="button" id="logout-btn" class="st-logout" onclick="CloudSync.logout()" data-i18n="logout">로그아웃</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- P12: 비로그인 저장 시도 시 로그인 안내 모달 -->
+    <div id="login-modal" class="sm-modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="login-modal-title" onclick="if(event.target===this)closeLoginModal()">
+        <div class="sm-modal">
+            <h3 id="login-modal-title" data-i18n="loginReqTitle">로그인이 필요해요</h3>
+            <p data-i18n="loginReqDesc">기록을 저장하려면 Google로 로그인해 주세요. 로그인 없이도 상단의 「예시 데이터 보기」로 화면을 둘러볼 수 있어요.</p>
+            <div class="sm-modal-acts">
+                <button type="button" class="st-gbtn" onclick="closeLoginModal(); if(window.CloudSync) CloudSync.login();">
+                    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
+                    <span data-i18n="startLogin">Google로 로그인</span>
+                </button>
+                <button type="button" class="sm-modal-sec" onclick="closeLoginModal()" data-i18n="keepBrowsing">계속 둘러보기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- P12: iOS Safari / 홈 화면 앱(PWA) 로그인 복구 안내 모달 -->
+    <div id="auth-recovery-modal" class="sm-modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="auth-rec-title" onclick="if(event.target===this)closeAuthRecoveryModal()">
+        <div class="sm-modal">
+            <h3 id="auth-rec-title" data-i18n="authRecTitle">Safari에서 열어 로그인해 주세요</h3>
+            <p id="auth-rec-desc" data-i18n="authRecDesc">아이폰 홈 화면 앱이나 팝업 차단 환경에서는 Google 로그인 창이 중간에 끊길 수 있어요. 일반 Safari에서 열면 바로 로그인돼요.</p>
+            <div class="sm-modal-acts">
+                <a id="auth-rec-open" href="https://jonghun9982-crypto.github.io/smokes/" target="_blank" rel="noopener" class="st-act-btn pri" data-i18n="authRecOpen">Safari에서 열기</a>
+                <button type="button" id="auth-rec-copy" class="sm-modal-sec" onclick="copyOfficialUrl()" data-i18n="authRecCopy">주소 복사</button>
+                <button type="button" id="auth-rec-retry" class="sm-modal-sec" onclick="closeAuthRecoveryModal(); if(window.CloudSync) CloudSync.login({ forcePopup: true });" data-i18n="authRecRetry">팝업으로 다시 시도</button>
+                <button type="button" class="sm-modal-sec" onclick="closeAuthRecoveryModal()" data-i18n="cancel">취소</button>
+            </div>
+        </div>
+    </div>
+
     <nav id="tabbar" class="tabbar" role="tablist">
         <button data-go="rec" role="tab" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span data-i18n="tRec">기록</span></button>
         <button data-go="ana" role="tab"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span data-i18n="tAna">분석</span></button>
         <button data-go="goal" role="tab"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4.5L17 13H5"/></svg><span data-i18n="tGoal">목표</span></button>
-        <button data-go="acc" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="tAcc">계정</span></button>
     </nav>
     <script>
     (function () {
         function show(t) {
             if (t === 'pre') t = 'ana';  // P1: 예측 탭 제거 · 예전 showTab('pre') 호출은 분석으로
+            if (t === 'acc') { if (window.openSettingsDrawer) window.openSettingsDrawer(); return; }  // P12: 계정 탭은 왼쪽 ☰ 서랍으로 통합
             document.querySelectorAll('[data-tab]').forEach(function (el) { el.classList.toggle('tab-off', el.getAttribute('data-tab') !== t); });
             document.querySelectorAll('#tabbar button').forEach(function (b) { var on = b.getAttribute('data-go') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
             try { localStorage.setItem('smokingActiveTab', t); } catch (e) {}
@@ -600,18 +1031,164 @@
         function cigPriceNum() { return pricePerCig().toLocaleString('ko-KR', { maximumFractionDigits: 2 }); }
         function cigPriceText() { return L(`${cigPriceNum()}원`, `₩${cigPriceNum()}`); }
 
-        function loadData() {
-            const saved = localStorage.getItem('smokingRecordsAdvanced');
-            records = saved ? JSON.parse(saved) : [];
-            loadGoalSettings();
+        // ===== P12b: 계정 전용 저장 — 기록·목표·삭제 표시는 메모리 + Firestore 계정에만 (기기 localStorage 미사용) =====
+        // 순수 앱 환경설정만 기기에 남김
+        const KEEP_PREF_KEYS = new Set(['smokingTheme', 'smokingLang', 'smokingActiveTab', 'smokingMigrateDismissedAt']);
+        function purgeDeviceRecordKeys() {
+            try {
+                const del = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (k && /^smoking/i.test(k) && !KEEP_PREF_KEYS.has(k)) del.push(k);
+                }
+                del.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+            } catch (e) {}
+        }
+        window.__purgeDeviceRecordKeys = purgeDeviceRecordKeys;
+        purgeDeviceRecordKeys();
+        window.__authState = { mode: 'guest', user: null, sampleOn: false };
+
+        function clearActiveLocalCache() { purgeDeviceRecordKeys(); }
+        window.__clearActiveLocalCache = clearActiveLocalCache;
+
+        function clearAccountMemory() {
+            records = [];
+            goalSettings = { dailyGoal: null, baseline: null, startDate: null, packPrice: null };
+            memTombs = {};
+            memGoalTs = 0;
+        }
+        window.__clearAccountMemory = clearAccountMemory;
+
+        function buildGuestSampleRecords() {
+            const out = [];
+            const now = new Date();
+            const notesKo = ['아침 커피', '점심 후', '퇴근길', '잠시 휴식', '', '', ''];
+            const notesEn = ['Morning coffee', 'After lunch', 'Commute', 'Quick break', '', '', ''];
+            const notes = window.__lang === 'en' ? notesEn : notesKo;
+            let seq = 1;
+            for (let d = 29; d >= 0; d--) {
+                const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - d);
+                const dailyCnt = Math.max(4, 10 - Math.floor((29 - d) / 6) + ((d * 3) % 4) - 1);
+                const hours = [8, 10, 12, 13, 15, 17, 19, 21, 22, 23, 9, 14];
+                for (let j = 0; j < dailyCnt; j++) {
+                    const hr = hours[j % hours.length];
+                    const mn = (d * 13 + j * 17) % 60;
+                    const dt = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}T${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')}:00`;
+                    out.push({
+                        id: 9000000000000 + seq++,
+                        datetime: dt,
+                        count: 1,
+                        note: notes[(d + j) % notes.length]
+                    });
+                }
+            }
+            out.sort((a, b) => new Date(b.datetime) - new Date(a.datetime));
+            return out;
         }
 
+        function updateGuestBarUI() {
+            const gbar = document.getElementById('guest-bar');
+            const lbar = document.getElementById('cloud-loading-bar');
+            const sbtn = document.getElementById('guest-sample-btn');
+            const gtitle = document.getElementById('guest-bar-title');
+            const st = window.__authState;
+            if (gbar) gbar.classList.toggle('hidden', st.mode !== 'guest');
+            if (lbar) lbar.classList.toggle('hidden', st.mode !== 'loading');
+            if (sbtn) {
+                sbtn.classList.toggle('on', !!st.sampleOn);
+                sbtn.textContent = st.sampleOn ? L('예시 숨기기', 'Hide sample') : L('예시 데이터 보기', 'View sample data');
+            }
+            if (gtitle) {
+                gtitle.textContent = st.sampleOn ? L('예시 데이터로 둘러보는 중', 'Browsing with sample data') : L('로그인 없이 둘러보는 중', 'Browsing without sign-in');
+            }
+        }
+        window.__updateGuestBarUI = updateGuestBarUI;
+
+        function toggleGuestSample() {
+            if (window.__authState.mode !== 'guest') return;
+            window.__authState.sampleOn = !window.__authState.sampleOn;
+            if (window.__authState.sampleOn) {
+                records = buildGuestSampleRecords();
+                goalSettings = { dailyGoal: 8, baseline: 12, startDate: localDateStr(new Date(Date.now() - 14 * 86400000)), packPrice: 4500 };
+            } else {
+                records = [];
+                goalSettings = { dailyGoal: null, baseline: null, startDate: null, packPrice: null };
+            }
+            updateGuestBarUI();
+            renderAll();
+        }
+        window.toggleGuestSample = toggleGuestSample;
+
+        function openLoginModal() {
+            const m = document.getElementById('login-modal');
+            if (m) m.classList.remove('hidden');
+        }
+        function closeLoginModal() {
+            const m = document.getElementById('login-modal');
+            if (m) m.classList.add('hidden');
+        }
+        window.openLoginModal = openLoginModal;
+        window.closeLoginModal = closeLoginModal;
+
+        function showAuthRecoveryModal(reason) {
+            const m = document.getElementById('auth-recovery-modal');
+            const title = document.getElementById('auth-rec-title');
+            const desc = document.getElementById('auth-rec-desc');
+            if (title && desc) {
+                if (reason === 'standalone') {
+                    title.textContent = L('Safari에서 열어 로그인해 주세요', 'Open in Safari to sign in');
+                    desc.textContent = L('아이폰 홈 화면 앱에서는 Google 로그인 세션이 중간에 끊길 수 있어요. 아래 버튼으로 일반 Safari에서 열어 로그인해 주세요.', 'Google sign-in sessions can drop in iPhone Home Screen apps. Open Smokes in regular Safari below to sign in.');
+                } else {
+                    title.textContent = L('로그인 창을 열지 못했어요', 'Could not open sign-in window');
+                    desc.textContent = L('팝업이 차단되었거나 브라우저에서 로그인 창이 막혔어요. 팝업 허용 후 다시 시도하거나, Safari 새 탭에서 열어 로그인해 주세요.', 'The sign-in popup was blocked or interrupted. Allow popups and retry, or open Smokes in a regular Safari tab.');
+                }
+            }
+            if (m) m.classList.remove('hidden');
+        }
+        function closeAuthRecoveryModal() {
+            const m = document.getElementById('auth-recovery-modal');
+            if (m) m.classList.add('hidden');
+        }
+        function copyOfficialUrl() {
+            const url = 'https://jonghun9982-crypto.github.io/smokes/';
+            const done = () => showToast(L('주소를 복사했어요. Safari 주소창에 붙여넣어 열어 주세요.', 'Link copied. Paste it in Safari to sign in.'));
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(done).catch(() => { prompt(L('아래 주소를 복사해 Safari에서 열어 주세요.', 'Copy this URL and open in Safari:'), url); });
+            } else {
+                prompt(L('아래 주소를 복사해 Safari에서 열어 주세요.', 'Copy this URL and open in Safari:'), url);
+            }
+        }
+        window.showAuthRecoveryModal = showAuthRecoveryModal;
+        window.closeAuthRecoveryModal = closeAuthRecoveryModal;
+        window.copyOfficialUrl = copyOfficialUrl;
+
+        function requireSignedIn() {
+            if (window.__authState.mode === 'user') return true;
+            if (window.__authState.mode === 'loading') {
+                showToast(L('클라우드 기록을 불러오는 중이에요. 잠시만 기다려 주세요.', 'Loading your cloud records. Please wait a moment.'));
+                return false;
+            }
+            openLoginModal();
+            return false;
+        }
+
+        function loadData() {
+            purgeDeviceRecordKeys();
+            if (window.__authState.mode === 'guest' && !window.__authState.sampleOn) {
+                clearAccountMemory();
+            }
+            // 로그인 상태: 메모리의 계정 기록 유지 (Firestore에서만 채움)
+            updateGuestBarUI();
+        }
+        window.loadData = loadData;
+
         function saveData(skipSync) {
-            localStorage.setItem('smokingRecordsAdvanced', JSON.stringify(records));
-            if (!skipSync) notifyCloudChange();
+            if (window.__authState.mode !== 'user') return;
+            if (!skipSync) notifyCloudChange();   // 메모리 → Firestore 계정 저장
         }
 
         function addRecord(count, datetime = null, note = '') {
+            if (!requireSignedIn()) return false;
             const record = {
                 id: Date.now(),
                 datetime: datetime || new Date().toISOString(),
@@ -621,6 +1198,7 @@
             records.unshift(record);
             saveData();
             renderAll();
+            return true;
         }
 
         function feedbackUrlOk() { return /^https:\/\/\S+$/.test(FEEDBACK_FORM_URL); }
@@ -638,13 +1216,14 @@
         }
 
         function quickLog() {
+            if (!requireSignedIn()) return;
             const now = new Date();
             const localDatetime = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}T${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:00`;
-            addRecord(1, localDatetime);
-            if (window.smokesGa) window.smokesGa('record_plus1');   // 기록을 먼저 저장한 뒤, 이름만 비동기로
+            if (addRecord(1, localDatetime) && window.smokesGa) window.smokesGa('record_plus1');
         }
 
         function manualLogWithDate() {
+            if (!requireSignedIn()) return;
             const date = document.getElementById('manual-date').value;
             const time = document.getElementById('manual-time').value;
             const count = document.getElementById('manual-count').value || 1;
@@ -655,12 +1234,14 @@
                 return;
             }
             const datetime = `${date}T${time}:00`;
-            addRecord(count, datetime, note);
-            if (window.smokesGa) window.smokesGa('record_custom');
-            document.getElementById('manual-note').value = '';
+            if (addRecord(count, datetime, note)) {
+                if (window.smokesGa) window.smokesGa('record_custom');
+                document.getElementById('manual-note').value = '';
+            }
         }
 
         function deleteRecord(id) {
+            if (!requireSignedIn()) return;
             if (!confirm(L('삭제하시겠습니까?', 'Delete this record?'))) return;
             addTombstones(records.filter(r => r.id === id));
             records = records.filter(r => r.id !== id);
@@ -669,21 +1250,14 @@
         }
 
         function resetAllData() {
-            if (!confirm(L('모든 데이터를 삭제할까요?\n삭제 전에 자동으로 백업해요 (CSV 파일 + 되돌리기).', 'Delete all data?\nA backup is made automatically first (CSV file + undo).'))) return;
-            if (!autoBackup('deleteAll')) return;
-            const syncOn = localStorage.getItem('smokingSyncEnabled') === '1';
-            if (syncOn && confirm(L('클라우드(다른 기기)의 같은 기록도 삭제할까요?\n취소하면 이 기기에서만 지우고, 다음 동기화 때 클라우드 기록이 다시 들어올 수 있어요.', 'Also delete these records from the cloud (other devices)?\nCancel deletes only on this device; cloud records may come back on the next sync.'))) {
-                addTombstones(records);
-                records = [];
-                saveData();
-            } else {
-                records = [];
-                if (syncOn) localStorage.setItem('smokingRecordsAdvanced', '[]');
-                else localStorage.removeItem('smokingRecordsAdvanced');
-            }
+            if (!requireSignedIn()) return;
+            if (!confirm(L('계정의 모든 기록을 삭제할까요?\n삭제한 기록은 되돌릴 수 없어요.', 'Delete all records in your account?\nDeleted records cannot be restored.'))) return;
+            addTombstones(records);
+            records = [];
+            saveData();
             renderAll();
             const _ps = document.getElementById('prediction-section'); if (_ps) _ps.classList.add('hidden');
-            showToast(L('모든 기록을 삭제했어요. 백업해 두었어요.', 'All records deleted. A backup was saved.'), true);
+            showToast(L('계정 기록을 모두 삭제했어요.', 'All account records deleted.'));
         }
 
         function renderAll() {
@@ -1448,36 +2022,28 @@
             return chunks;
         }
 
-        function loadTombstones() {
-            try { const t = JSON.parse(localStorage.getItem(SYNC_TOMB_KEY) || '[]'); return Array.isArray(t) ? t : []; } catch (e) { return []; }
-        }
+        // P12b: 삭제 표시·목표 수정 시각은 메모리에만 두고 Firestore 계정에 저장
+        let memTombs = {};      // { syncKey: ts }
+        let memGoalTs = 0;
+        function loadTombstones() { return Object.keys(memTombs); }
         function addTombstones(recs) {
-            try {
-                const keys = recs.map(syncRecordKey);
-                const t = mergeTombstones(loadTombstones(), keys);
-                localStorage.setItem(SYNC_TOMB_KEY, JSON.stringify(t));
-                const res = loadResurrect(), ts = Date.now(); let ch = false;
-                keys.forEach(k => { if (res[k] !== undefined) { res[k] = -ts; ch = true; } });
-                if (ch) saveResurrect(res);
-            } catch (e) {}
+            const ts = Date.now();
+            (recs || []).forEach(r => { memTombs[syncRecordKey(r)] = ts; });
         }
-        function notifyCloudChange() { if (window.CloudSync && window.CloudSync.notifyChange) window.CloudSync.notifyChange(); }
+        function notifyCloudChange() { if (window.CloudSync && window.CloudSync.scheduleSync) window.CloudSync.scheduleSync(); }
 
         // 모듈(동기화 코드)에서 쓰는 접근자
         window.__appData = {
             getRecords: () => records,
             setRecords: (r) => { records = r; saveData(true); renderAll(); },
             getGoal: () => goalSettings,
-            getGoalTs: () => Number(localStorage.getItem(SYNC_GOAL_TS_KEY) || 0),
-            setGoal: (g, ts) => { const oldPrice = packPrice(); goalSettings = normalizeGoal(g, ts); localStorage.setItem(GOAL_KEY, JSON.stringify(goalSettings)); localStorage.setItem(SYNC_GOAL_TS_KEY, String(ts || 0)); if (packPrice() !== oldPrice) renderAll(); else renderGoalCard(); },
+            getGoalTs: () => memGoalTs,
+            setGoal: (g, ts) => { const oldPrice = packPrice(); goalSettings = normalizeGoal(g, ts); memGoalTs = Number(ts || 0); if (packPrice() !== oldPrice) renderAll(); else renderGoalCard(); },
             getTombstones: loadTombstones,
             getResurrect: loadResurrect, setResurrect: saveResurrect, mergeResurrect, applyResurrect,
-            setTombstones: (t) => { try { localStorage.setItem(SYNC_TOMB_KEY, JSON.stringify(t)); } catch (e) {} },
+            setTombstones: (t) => { memTombs = {}; (Array.isArray(t) ? t : Object.keys(t || {})).forEach(k => { memTombs[k] = Date.now(); }); },
             merge: mergeRecordSets, recordKey: syncRecordKey, mergeTombstones, mergeGoal, chunkRecordsJson,
-            backup: () => {
-                try { localStorage.setItem(SYNC_BACKUP_KEY, JSON.stringify({ savedAt: new Date().toISOString(), records, goal: goalSettings })); return true; }
-                catch (e) { return false; }
-            }
+            backup: () => true   // P12b: 기기 백업 없음
         };
 
         // ===== 하루 목표 / 연속 달성 / 절약 =====
@@ -1503,16 +2069,12 @@
             return out;
         }
         function loadGoalSettings() {
-            try {
-                const raw = JSON.parse(localStorage.getItem(GOAL_KEY) || '{}') || {};
-                goalSettings = normalizeGoal(raw, localStorage.getItem(SYNC_GOAL_TS_KEY));
-                // 기본 시작일을 정했으면 고정 저장 (수정 시각은 건드리지 않아 동기화 우선순위는 그대로)
-                if (goalSettings.startDate && raw.startDate !== goalSettings.startDate) localStorage.setItem(GOAL_KEY, JSON.stringify(goalSettings));
-            } catch (e) { goalSettings = { dailyGoal: null, baseline: null, startDate: null }; }
+            goalSettings = normalizeGoal(goalSettings || {}, memGoalTs);   // P12b: 메모리(계정) 값만 사용
         }
         function saveGoalSettings() {
-            localStorage.setItem(GOAL_KEY, JSON.stringify(goalSettings));
-            try { localStorage.setItem(SYNC_GOAL_TS_KEY, String(Date.now())); } catch (e) {}
+            if (!requireSignedIn()) return;
+            goalSettings = normalizeGoal(goalSettings, Date.now());
+            memGoalTs = Date.now();
             notifyCloudChange();
         }
 
@@ -2287,6 +2849,7 @@
             } catch (e) { console.warn('CSV download failed', e); return false; }
         }
         function exportToCSV() {
+            if (!requireSignedIn()) return;
             if (records.length === 0) return alert(L('데이터가 없습니다.', 'No data.'));
             downloadCSV(buildCSV(records), `흡연기록_${localDateStr(new Date())}.csv`);
             if (window.smokesGa) window.smokesGa('csv_export');
@@ -2297,22 +2860,11 @@
         const RESURRECT_KEY = 'smokingSyncResurrect';   // 되돌리기로 살린 기록 키 {key: ts(+살림 / -다시 삭제)}
         const RESURRECT_TTL = 60 * 24 * 3600 * 1000;
         function pad2(n) { return String(n).padStart(2, '0'); }
-        function loadUndo() { try { const u = JSON.parse(localStorage.getItem(UNDO_KEY) || 'null'); return u && Array.isArray(u.records) ? u : null; } catch (e) { return null; } }
-        // 백업: CSV 다운로드 + localStorage 스냅샷. 스냅샷 저장에 실패하면 계속할지 물어봄
-        function autoBackup(action, opts) {
-            opts = opts || {};
-            const now = new Date();
-            let csvOk = true;
-            if (records.length && opts.csv !== false) csvOk = downloadCSV(buildCSV(records), `흡연기록_자동백업_${now.getFullYear()}${pad2(now.getMonth()+1)}${pad2(now.getDate())}_${pad2(now.getHours())}${pad2(now.getMinutes())}.csv`);
-            const snap = { savedAt: now.toISOString(), action, records: JSON.parse(JSON.stringify(records)), goalSettings: { ...goalSettings }, tombstones: loadTombstones(), ...(opts.extra || {}) };
-            try { localStorage.setItem(UNDO_KEY, JSON.stringify(snap)); }
-            catch (e) {
-                return confirm(L('저장 공간이 부족해 되돌리기용 백업을 만들지 못했어요.' + (csvOk ? ' (CSV 백업 파일은 받았어요)' : '') + '\n그래도 계속할까요?', 'Not enough storage to save an undo backup.' + (csvOk ? ' (The CSV backup was downloaded.)' : '') + '\nContinue anyway?'));
-            }
-            return true;
-        }
-        function loadResurrect() { try { const r = JSON.parse(localStorage.getItem(RESURRECT_KEY) || '{}'); return r && typeof r === 'object' && !Array.isArray(r) ? r : {}; } catch (e) { return {}; } }
-        function saveResurrect(r) { try { localStorage.setItem(RESURRECT_KEY, JSON.stringify(r)); } catch (e) {} }
+        function loadUndo() { return null; }   // P12b: 기기 되돌리기 스냅샷 없음
+        function autoBackup(action, opts) { return true; }   // P12b: 기기 CSV·스냅샷 백업 없음
+        let memResurrect = {};
+        function loadResurrect() { return memResurrect; }
+        function saveResurrect(r) { memResurrect = r || {}; }
         // 키별로 더 최근 시각(|ts|)을 채택. 오래된 항목은 정리
         function mergeResurrect(a, b) {
             const out = {}, cut = Date.now() - RESURRECT_TTL;
@@ -2350,19 +2902,27 @@
             }
             // 이 작업으로 생긴 삭제 표시 제거 → 동기화 때 복원한 기록이 다시 지워지지 않게
             const keys = new Set(records.map(syncRecordKey));
-            try { localStorage.setItem(SYNC_TOMB_KEY, JSON.stringify(loadTombstones().filter(k => !keys.has(k)))); } catch (e) {}
+            Object.keys(memTombs).forEach(k => { if (keys.has(k)) delete memTombs[k]; });
             const res = loadResurrect(), ts = Date.now();
             keys.forEach(k => { res[k] = ts; });
             saveResurrect(mergeResurrect(res, {}));
             if (!v5Import) {
-                goalSettings = normalizeGoal(u.goalSettings || {}, localStorage.getItem(SYNC_GOAL_TS_KEY));
+                goalSettings = normalizeGoal(u.goalSettings || {}, memGoalTs);
                 saveGoalSettings();
             }
-            try { localStorage.removeItem(UNDO_KEY); localStorage.removeItem(IMPORT_REPLACE_KEY); } catch (e) {}
+
             saveData();   // 로그인 상태면 동기화 예약
             renderAll();
             hideUndoToast();
             showToast(L(`되돌렸어요. 기록 ${records.length}건을 복원했어요.`, `Restored ${records.length} records.`));
+        }
+        function showToast(msg, withUndo) {
+            hideUndoToast();
+            const t = document.createElement('div'); t.id = 'undo-toast'; t.className = 'undo-toast'; t.setAttribute('role', 'status');
+            t.innerHTML = `<span></span>`;
+            t.querySelector('span').textContent = msg;
+            document.body.appendChild(t);
+            undoToastTimer = setTimeout(hideUndoToast, 4000);
         }
         let undoToastTimer = null;
         function hideUndoToast() { const t = document.getElementById('undo-toast'); if (t) t.remove(); clearTimeout(undoToastTimer); }
@@ -2386,102 +2946,146 @@
             }
         }
 
-        // ==================== 가장 강화된 CSV 불러오기 ====================
-        function importCSV() {
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = '.csv';
-            input.onchange = function(e) {
-                const file = e.target.files[0];
-                if (!file) return;
+        // ==================== P12b: CSV 업로드 (계정 기록 전용 · 중복 자동 제외) ====================
+        function csvNormDatetime(dt) {
+            const s = String(dt || '').trim().replace(' ', 'T');
+            const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})T(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+            if (m && !/(Z|[+-]\d{2}:?\d{2})$/.test(s)) {
+                return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}T${m[4].padStart(2, '0')}:${m[5]}:${(m[6] || '00')}`;
+            }
+            const d = new Date(s);
+            if (!isNaN(d)) return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+            return s.slice(0, 19);
+        }
+        function csvContentKey(r) { return `${csvNormDatetime(r.datetime)}|${Number(r.count) || 0}|${String(r.note || '').trim()}`; }
 
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    const text = event.target.result;
-                    const lines = text.trim().split(/\r?\n/);
-                    // IMPORT_REPLACE_V6: 파일의 모든 유효한 행을 그대로 사용 (같은 행도 모두 유지) → 지금 기록을 통째로 교체
-                    const usedIds = new Set(records.map(r => String(r.id)));
-                    loadTombstones().forEach(k => usedIds.add(String(k).split('|')[0]));   // 삭제 표시된 id와도 겹치지 않게
-                    let nextId = Date.now();
-                    const parsed = [];
-
-                    lines.forEach((line, index) => {
-                        if (index === 0) return;
-
-                        const parts = line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
-                        if (parts.length < 3) return;
-
-                        let dateStr = parts[0].replace(/"/g, '').trim();
-                        let timeStr = parts[1] ? parts[1].replace(/"/g, '').trim() : '';
-                        const count = parseInt(parts[2]);
-                        const note = parts[3] ? parts[3].replace(/"/g, '').trim() : '';
-
-                        if (isNaN(count) || count <= 0) return;
-
-                        // === 날짜 정규화 ===
-                        let formattedDate = dateStr
-                            .replace(/년|월|일/g, '-')
-                            .replace(/\./g, '-')
-                            .replace(/\s/g, '')
-                            .replace(/-+/g, '-')
-                            .replace(/^-|-$/g, '');
-
-                        const dateParts = formattedDate.split('-');
-                        if (dateParts.length === 3) {
-                            let [y, m, d] = dateParts.map(Number);
-                            if (y < 100) y += 2000;
-                            formattedDate = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-                        }
-
-                        // === 시간 정규화 (한국어 시간 → HH:mm:ss) ===
-                        let formattedTime = '12:00:00';
-                        if (timeStr) {
-                            // "16시 11분 0초" → "16:11:00"
-                            const timeMatch = timeStr.match(/(\d+)시\s*(\d+)분\s*(\d+)초/);
-                            if (timeMatch) {
-                                const h = timeMatch[1].padStart(2, '0');
-                                const m = timeMatch[2].padStart(2, '0');
-                                const s = timeMatch[3].padStart(2, '0');
-                                formattedTime = `${h}:${m}:${s}`;
-                            } else if (timeStr.includes(':')) {
-                                // "5:07" / "05:07:09" → "05:07:00" / "05:07:09"
-                                const tp = timeStr.match(/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?/);
-                                formattedTime = tp ? `${tp[1].padStart(2,'0')}:${tp[2].padStart(2,'0')}:${(tp[3] || '0').padStart(2,'0')}` : timeStr;
+        // CSV 텍스트 → [{datetime, count, note}] (기존 형식: 날짜,시간,개수,메모 / DateTime,Count,Note 도 허용)
+        function parseCsvRecords(text) {
+            const lines = String(text || '').replace(/^\uFEFF/, '').trim().split(/\r?\n/);
+            const out = [];
+            lines.forEach((line, index) => {
+                if (index === 0) return;
+                const parts = line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(p => p.replace(/^"|"$/g, '').replace(/""/g, '"').trim());
+                if (parts.length < 2) return;
+                let datetime = '', count = NaN, note = '';
+                if (/^\d{4}-\d{2}-\d{2}[T ]\d{1,2}:\d{2}/.test(parts[0]) && parts.length <= 3) {
+                    datetime = parts[0].replace(' ', 'T');
+                    count = parseInt(parts[1]);
+                    note = parts[2] || '';
+                } else {
+                    if (parts.length < 3) return;
+                    const dateStr = parts[0], timeStr = parts[1] || '';
+                    count = parseInt(parts[2]);
+                    note = parts[3] || '';
+                    let fd = dateStr.replace(/년|월|일/g, '-').replace(/\./g, '-').replace(/\s/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '');
+                    const dp = fd.split('-');
+                    if (dp.length === 3) {
+                        let [y, m, d] = dp.map(Number);
+                        if (y < 100) y += 2000;
+                        fd = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                    }
+                    let ft = '12:00:00';
+                    if (timeStr) {
+                        const km = timeStr.match(/(오전|오후|AM|PM)?\s*(\d+)시\s*(\d+)분(?:\s*(\d+)초)?/i);
+                        if (km) {
+                            let hh = Number(km[2]);
+                            const ap = (km[1] || '').toUpperCase();
+                            if ((ap === '오후' || ap === 'PM') && hh < 12) hh += 12;
+                            if ((ap === '오전' || ap === 'AM') && hh === 12) hh = 0;
+                            ft = `${String(hh).padStart(2, '0')}:${km[3].padStart(2, '0')}:${String(km[4] || '0').padStart(2, '0')}`;
+                        } else if (timeStr.includes(':')) {
+                            const tp = timeStr.match(/(오전|오후|AM|PM)?\s*(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?\s*(오전|오후|AM|PM)?/i);
+                            if (tp) {
+                                let hh = Number(tp[2]);
+                                const ap = (tp[1] || tp[5] || '').toUpperCase();
+                                if ((ap === '오후' || ap === 'PM') && hh < 12) hh += 12;
+                                if ((ap === '오전' || ap === 'AM') && hh === 12) hh = 0;
+                                ft = `${String(hh).padStart(2, '0')}:${tp[3].padStart(2, '0')}:${(tp[4] || '0').padStart(2, '0')}`;
                             }
                         }
-
-                        const datetime = `${formattedDate}T${formattedTime}`;
-                        if (isNaN(new Date(datetime))) return;
-
-                        while (usedIds.has(String(nextId))) nextId++;
-                        usedIds.add(String(nextId));
-                        parsed.push({ id: nextId++, datetime: datetime, count: count, note: note });
-                    });
-
-                    const M = parsed.length, N = records.length;
-                    if (M === 0) {
-                        alert(L('불러올 수 있는 기록이 없어요. 파일 형식(날짜,시간,개수,메모)을 확인해 주세요.\n지금 기록은 그대로예요.', 'No records could be read from this file. Please check the format (date,time,count,note).\nYour current records were not changed.'));
-                        return;
                     }
-                    if (!confirm(L(`지금 기록 ${N}개를 비우고 파일의 기록 ${M}개로 바꿀게요.\n실행 전에 지금 기록을 자동으로 백업해요 (CSV 파일 + 되돌리기).`, `Your current ${N} records will be cleared and replaced with the ${M} records from the file.\nYour current records are backed up automatically first (CSV file + undo).`))) return;
-                    if (!autoBackup('import', { extra: { mode: 'replace', importedIds: parsed.map(r => r.id) } })) return;
-                    // 기존 기록은 삭제 표시 (전체 삭제와 같은 방식) → 클라우드/다른 기기의 예전 기록이 다시 합쳐지지 않게
-                    addTombstones(records);
-                    try { localStorage.setItem(IMPORT_REPLACE_KEY, String(Date.now())); } catch (e) {}
-                    records = parsed;
-                    saveData();
-                    renderAll();
-                    showToast(L(`${M}개의 기록으로 바꾸었어요.`, `Replaced with ${M} records.`), true);
-                    if (window.smokesGa) window.smokesGa('csv_import');
-                };
+                    datetime = `${fd}T${ft}`;
+                }
+                if (isNaN(count) || count <= 0) return;
+                if (!datetime || isNaN(new Date(datetime))) return;
+                out.push({ datetime, count, note: String(note || '').trim() });
+            });
+            return out;
+        }
+
+        // 계정 기록과 비교해 새 기록만 추가. 중복 = 같은 내용(정규화 datetime + count + note) 또는 같은 id
+        function mergeCsvIntoAccount(parsed) {
+            const seenContent = new Map();
+            records.forEach(r => { const c = csvContentKey(r); seenContent.set(c, (seenContent.get(c) || 0) + 1); });
+            const usedIds = new Set(records.map(r => String(r.id)));
+            const fileSeen = new Map();
+            const added = [];
+            let dup = 0, nextId = Date.now();
+            parsed.forEach(p => {
+                const c = csvContentKey(p);
+                const inFile = fileSeen.get(c) || 0;
+                fileSeen.set(c, inFile + 1);
+                const inAcct = seenContent.get(c) || 0;
+                // 계정에 같은 내용이 있으면 중복, 파일 안에서 같은 내용이 반복돼도 첫 번째만 추가
+                if ((p.id != null && usedIds.has(String(p.id))) || inAcct > 0 || inFile > 0) { dup++; return; }
+                while (usedIds.has(String(nextId))) nextId++;
+                usedIds.add(String(nextId));
+                added.push({ id: nextId++, datetime: p.datetime, count: p.count, note: p.note });
+            });
+            if (added.length) {
+                records = added.concat(records).sort((a, b) => new Date(b.datetime) - new Date(a.datetime));
+                // 다시 올린 기록이 예전에 삭제 표시된 것이면 삭제 표시 해제
+                const ks = new Set(added.map(syncRecordKey));
+                Object.keys(memTombs).forEach(k => { if (ks.has(k)) delete memTombs[k]; });
+            }
+            return { added: added.length, dup };
+        }
+        window.__mergeCsvIntoAccount = mergeCsvIntoAccount;
+        window.__parseCsvRecords = parseCsvRecords;
+
+        async function handleCsvUploadText(text) {
+            const parsed = parseCsvRecords(text);
+            if (!parsed.length) {
+                alert(L('올릴 수 있는 기록이 없어요. 파일 형식(날짜,시간,개수,메모)을 확인해 주세요.\n계정 기록은 그대로예요.', 'No records could be read from this file. Please check the format (date,time,count,note).\nYour account records were not changed.'));
+                return null;
+            }
+            const res = mergeCsvIntoAccount(parsed);
+            let saved = true;
+            if (res.added && window.CloudSync && window.CloudSync.syncNow) {
+                try { saved = (await window.CloudSync.syncNow()) !== false; } catch (e) { saved = false; }
+            }
+            renderAll();
+            const msg = saved
+                ? L(`새 기록 ${res.added}건을 계정에 추가했어요 (중복 ${res.dup}건 제외)`, `Added ${res.added} new record${res.added === 1 ? '' : 's'} to your account (${res.dup} duplicate${res.dup === 1 ? '' : 's'} skipped)`)
+                : L(`새 기록 ${res.added}건을 추가했지만 계정 저장에 실패했어요 (중복 ${res.dup}건 제외). 인터넷 연결을 확인해 주세요.`, `Added ${res.added} new records but saving to your account failed (${res.dup} duplicates skipped). Please check your internet connection.`);
+            alert(msg);
+            showToast(msg);
+            if (window.smokesGa) window.smokesGa('csv_import');
+            return res;
+        }
+        window.__handleCsvUploadText = handleCsvUploadText;
+
+        function importCSV() {
+            if (!requireSignedIn()) return;
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.csv,text/csv';
+            input.id = 'csv-upload-input';
+            input.style.display = 'none';
+            input.onchange = function (e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) { input.remove(); return; }
+                const reader = new FileReader();
+                reader.onload = function (ev) { handleCsvUploadText(ev.target.result); input.remove(); };
                 reader.readAsText(file, 'UTF-8');
             };
+            document.body.appendChild(input);
             input.click();
         }
 
         // P9: 기록 탭 헤더의 '샘플' 버튼 — 확인창을 먼저 띄우고, 확인하면 기존 샘플 함수를 그대로 실행
         function sampleFromHeader() {
-            const syncOn = localStorage.getItem('smokingSyncEnabled') === '1';
+            const syncOn = window.__authState && window.__authState.mode === 'user';
             const n = records.length;
             let msg = L(`지금 기록${n ? ` ${n.toLocaleString()}건` : ''}이 샘플 데이터(최근 30일, 약 300건)로 바뀝니다.\n먼저 계정 탭의 CSV 내보내기로 백업하세요.\n\n(실행 전에 자동 백업 CSV와 '마지막 작업 되돌리기'도 만들어요)`,
                         `Your current records${n ? ` (${n.toLocaleString()})` : ''} will be replaced with sample data (last 30 days, about 300 records).\nPlease back up first with Export CSV on the Account tab.\n\n(An automatic CSV backup and an undo are also made first.)`);
@@ -2553,6 +3157,39 @@
 
         // ===== 화면 설정: 테마 · 언어 =====
         const I18N = {
+            stBannerSub: ['설정 · 계정', 'Settings · Account'],
+            stSearchPh: ['설정 검색', 'Search settings'],
+            stGrpAcc: ['계정', 'Account'], stGrpApp: ['앱', 'App'], stGrpData: ['데이터', 'Data'], stGrpInfo: ['정보', 'Info'],
+            stCloud: ['백업 · 동기화', 'Backup & sync'], stCloudGuest: ['로그인 안 됨', 'Not signed in'],
+            stDisplay: ['화면 · 언어', 'Display & language'],
+            stDataSub: ['CSV 계정 업로드 · 계정 초기화', 'CSV upload to account · Clear account'],
+            csvUploadAcct: ['CSV 업로드 (계정에 추가)', 'Upload CSV (add to account)'],
+            csvUploadHelp: ['CSV 파일의 기록 중 계정에 없는 새 기록만 추가하고, 겹치는 기록은 자동으로 건너뛰어요.', 'Only records not already in your account are added; duplicates are skipped automatically.'],
+            delAllAcct: ['계정 기록 전체 삭제', 'Delete all account records'],
+            stPrivacy: ['개인정보 및 분석', 'Privacy & analytics'], stPrivacySub: ['분석 제외 스위치 · 안내', 'Opt-out switch · Info'],
+            stNoMatch: ['일치하는 설정이 없어요.', 'No matching settings.'],
+            stBack: ['설정', 'Settings'],
+            stThemeLbl: ['화면 모드', 'Appearance'], stDark: ['다크', 'Dark'], stLight: ['라이트', 'Light'],
+            stLangLbl: ['언어', 'Language'],
+            stFootNote: ['로그인하면 기록이 안전하게 저장돼요.', 'Sign in to save your records.'],
+            guestTitle: ['로그인 없이 둘러보는 중', 'Browsing without sign-in'],
+            guestSub: ['기록은 저장되지 않아요', 'Records are not saved'],
+            guestSampleShow: ['예시 데이터 보기', 'View sample data'],
+            guestLoginBtn: ['로그인', 'Sign in'],
+            cloudLoadingTitle: ['클라우드 기록 불러오는 중…', 'Loading cloud records…'],
+            cloudLoadingSub: ['내 계정 데이터를 먼저 확인하고 있어요', 'Fetching your account data first'],
+            syncDescV27: ['Google로 로그인하면 클라우드에 기록이 안전하게 저장되고 여러 기기에서 함께 볼 수 있어요. 비로그인 상태에서는 기기에 저장되지 않아요.', 'Sign in with Google to save and sync your records across devices. Nothing is saved on this device while signed out.'],
+            legTitle: ['이전 기기 로컬 백업', 'Previous local device backup'],
+            legDesc: ['로그인 전용 저장으로 바뀌기 전 이 기기에 남아 있던 기록을 안전하게 따로 보관해 두었어요. 클라우드에 자동으로 합치지 않았으며, CSV로 내려받을 수 있어요.', 'Records saved on this device before login-only storage are safely backed up here. They are not merged into your cloud account and can be exported as CSV.'],
+            pv1V27: ['Google로 로그인하면 기록이 <b>내 계정 공간에만</b> 저장·동기화되고, 다른 사용자는 볼 수 없어요. 로그인하지 않으면 이 기기에 기록을 저장하지 않아요.', 'When signed in with Google, your records are saved and synced only to <b>your account</b>. While signed out, nothing is stored on this device.'],
+            loginReqTitle: ['로그인이 필요해요', 'Sign in required'],
+            loginReqDesc: ['기록을 저장하려면 Google로 로그인해 주세요. 로그인 없이도 상단의 「예시 데이터 보기」로 화면을 둘러볼 수 있어요.', 'Please sign in with Google to save records. You can still preview the app with "View sample data" above.'],
+            keepBrowsing: ['계속 둘러보기', 'Keep browsing'],
+            authRecTitle: ['Safari에서 열어 로그인해 주세요', 'Open in Safari to sign in'],
+            authRecDesc: ['아이폰 홈 화면 앱이나 팝업 차단 환경에서는 Google 로그인 창이 중간에 끊길 수 있어요. 일반 Safari에서 열면 바로 로그인돼요.', 'Google sign-in can be interrupted in iPhone Home Screen apps or when popups are blocked. Open Smokes in regular Safari to sign in.'],
+            authRecOpen: ['Safari에서 열기', 'Open in Safari'],
+            authRecCopy: ['주소 복사', 'Copy link'],
+            authRecRetry: ['팝업으로 다시 시도', 'Retry popup sign-in'],
             startDesc: ['로그인은 선택이에요. 여러 기기에서 기록을 동기화하고 싶을 때만 로그인하세요. 로그인하지 않아도 모든 기능을 쓸 수 있어요.', 'Login is optional. Only log in if you want to sync records across devices. Every feature works without logging in.'],
             startLogin: ['Google로 로그인', 'Sign in with Google'], startSkip: ['로그인 없이 사용', 'Use without login'],
             sub: ['기록 • 분석 • 목표', 'Log • Analyze • Goal'], quick: ['지금 흡연 기록 (+1)', 'Log a cigarette now (+1)'],
@@ -2632,9 +3269,106 @@
             const tb = document.getElementById('theme-btn'), lb = document.getElementById('lang-btn'), lt = document.getElementById('lang-btn-txt');
             if (tb) tb.setAttribute('aria-label', isLight() ? L('다크 모드로 전환', 'Switch to dark mode') : L('라이트 모드로 전환', 'Switch to light mode'));
             if (lt) lt.textContent = window.__lang === 'en' ? '한' : 'EN';
-            const sb = document.getElementById('sample-hdr-btn'); if (sb) sb.setAttribute('aria-label', L('샘플 데이터 불러오기', 'Load sample data'));
             if (lb) lb.setAttribute('aria-label', window.__lang === 'en' ? '한국어로 전환' : 'Switch to English');
+            const mb = document.getElementById('menu-btn'); if (mb) mb.setAttribute('aria-label', L('설정 열기', 'Open settings'));
+            if (window.updateSettingsDrawerMeta) window.updateSettingsDrawerMeta();
+            if (window.__updateGuestBarUI) window.__updateGuestBarUI();
         }
+
+        // ===== P12: 왼쪽 ☰ 설정 서랍 제어 =====
+        let stCurrentSub = null;
+        function updateSettingsDrawerMeta() {
+            const dv = document.getElementById('st-display-val');
+            if (dv) dv.textContent = `${isLight() ? L('라이트', 'Light') : L('다크', 'Dark')} · ${window.__lang === 'en' ? 'English' : '한국어'}`;
+            const td = document.getElementById('st-theme-dark'), tl = document.getElementById('st-theme-light');
+            if (td && tl) { td.classList.toggle('on', !isLight()); tl.classList.toggle('on', isLight()); }
+            const lk = document.getElementById('st-lang-ko'), le = document.getElementById('st-lang-en');
+            if (lk && le) { lk.classList.toggle('on', window.__lang !== 'en'); le.classList.toggle('on', window.__lang === 'en'); }
+            const pv = document.getElementById('st-privacy-val');
+            if (pv) pv.textContent = (window.gaIsOff && window.gaIsOff()) ? L('분석 제외 켜짐', 'Analytics off') : L('분석 제외 스위치 · 안내', 'Opt-out switch · Info');
+            if (stCurrentSub) {
+                const subTitles = {
+                    cloud: L('백업 · 동기화', 'Backup & sync'),
+                    display: L('화면 · 언어', 'Display & language'),
+                    data: L('데이터 관리', 'Data'),
+                    privacy: L('개인정보 및 분석', 'Privacy & analytics')
+                };
+                const stt = document.getElementById('st-sub-title');
+                if (stt) stt.textContent = subTitles[stCurrentSub] || '';
+            }
+        }
+        window.updateSettingsDrawerMeta = updateSettingsDrawerMeta;
+
+        function openSettingsDrawer(sub) {
+            const bg = document.getElementById('st-bg'), dr = document.getElementById('st-drawer');
+            if (!bg || !dr) return;
+            bg.classList.add('open'); bg.setAttribute('aria-hidden', 'false');
+            dr.classList.add('open'); dr.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            updateSettingsDrawerMeta();
+            if (sub) openSettingsSub(sub);
+            else closeSettingsSub();
+            if (window.smokesGa) window.smokesGa('settings_open');
+        }
+        function closeSettingsDrawer() {
+            const bg = document.getElementById('st-bg'), dr = document.getElementById('st-drawer');
+            if (!bg || !dr) return;
+            bg.classList.remove('open'); bg.setAttribute('aria-hidden', 'true');
+            dr.classList.remove('open'); dr.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            closeSettingsSub();
+        }
+        function openSettingsSub(sub) {
+            stCurrentSub = sub;
+            const home = document.getElementById('st-home'), subEl = document.getElementById('st-sub');
+            if (home) home.classList.add('hidden');
+            if (subEl) subEl.classList.add('open');
+            document.querySelectorAll('.st-panel').forEach(p => p.classList.toggle('on', p.id === 'st-panel-' + sub));
+            updateSettingsDrawerMeta();
+        }
+        function closeSettingsSub() {
+            stCurrentSub = null;
+            const home = document.getElementById('st-home'), subEl = document.getElementById('st-sub');
+            if (home) home.classList.remove('hidden');
+            if (subEl) subEl.classList.remove('open');
+        }
+        function filterSettingsDrawer(q) {
+            const term = String(q || '').trim().toLowerCase();
+            const clr = document.getElementById('st-q-clear');
+            if (clr) clr.classList.toggle('show', term.length > 0);
+            let shown = 0;
+            document.querySelectorAll('#st-home .st-grp').forEach(grp => {
+                let gShown = 0;
+                grp.querySelectorAll('.st-row').forEach(row => {
+                    const hay = ((row.getAttribute('data-kw') || '') + ' ' + row.textContent).toLowerCase();
+                    const hit = !term || hay.includes(term);
+                    row.classList.toggle('hidden', !hit);
+                    if (hit) { gShown++; shown++; }
+                });
+                grp.classList.toggle('hidden', gShown === 0);
+            });
+            const emp = document.getElementById('st-empty');
+            if (emp) emp.classList.toggle('show', shown === 0);
+        }
+        function clearSettingsSearch() {
+            const inp = document.getElementById('st-q');
+            if (inp) { inp.value = ''; inp.focus(); }
+            filterSettingsDrawer('');
+        }
+        window.openSettingsDrawer = openSettingsDrawer;
+        window.closeSettingsDrawer = closeSettingsDrawer;
+        window.openSettingsSub = openSettingsSub;
+        window.closeSettingsSub = closeSettingsSub;
+        window.filterSettingsDrawer = filterSettingsDrawer;
+        window.clearSettingsSearch = clearSettingsSearch;
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            const dr = document.getElementById('st-drawer');
+            if (dr && dr.classList.contains('open')) {
+                if (stCurrentSub) closeSettingsSub();
+                else closeSettingsDrawer();
+            }
+        });
         function initViewSettings() {
             const tb = document.getElementById('theme-btn'), lb = document.getElementById('lang-btn');
             if (tb) tb.onclick = () => setTheme(isLight() ? 'dark' : 'light');
@@ -2647,7 +3381,7 @@
             const c = document.getElementById('gaOpt'); if (!c || c.__bound) return;
             c.__bound = true;
             c.checked = !!(window.gaIsOff && window.gaIsOff());
-            c.addEventListener('change', () => { try { if (window.gaSetOff) window.gaSetOff(c.checked); } catch (e) {} });
+            c.addEventListener('change', () => { try { if (window.gaSetOff) window.gaSetOff(c.checked); if (window.updateSettingsDrawerMeta) window.updateSettingsDrawerMeta(); } catch (e) {} });
         }
 
         // ===== 정식 주소 이전 안내 (Netlify 호스트에서만) =====
@@ -2683,9 +3417,9 @@
         function closeMigrateSheet() { const bg = document.getElementById('mig-sheet-bg'); if (bg) bg.remove(); }
         function renderMigrateSheet() {
             const sh = document.querySelector('#mig-sheet-bg .mig-sheet'); if (!sh) return;
-            const t = Number(localStorage.getItem('smokingLastSyncAt') || 0);
+            const t = 0;
             const last = t ? new Date(t).toLocaleString(LOC(), { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : L('아직 없음', 'not yet');
-            const loggedIn = !!syncUser || localStorage.getItem('smokingSyncEnabled') === '1';
+            const loggedIn = !!syncUser;
             sh.innerHTML = `
                 <h2>${L('새 주소로 옮기기', 'Move to the new address')}</h2>
                 <p class="mig-sub">${L('기록은 이 주소(브라우저)에 저장돼 있어서 새 주소에서는 자동으로 보이지 않아요. 아래 순서대로 옮겨 주세요.', 'Your records are stored for this address in your browser, so they will not appear at the new address automatically. Follow these steps.')}</p>
@@ -2742,7 +3476,7 @@
 
         window.onload = init;
     </script>
-    <!-- 선택 기능: 구글 로그인 클라우드 동기화 (Firebase). 로그인하지 않으면 아무것도 하지 않음 -->
+    <!-- P12: 로그인 전용 클라우드 우선 동기화 + iOS Safari/PWA 재로그인 오류 수정 -->
     <script type="module">
         const FB_VER = '10.12.5';
         const firebaseConfig = {
@@ -2750,246 +3484,397 @@
             authDomain: "smoking-tracker-30971.firebaseapp.com",
             projectId: "smoking-tracker-30971",
             storageBucket: "smoking-tracker-30971.firebasestorage.app",
-            messagingSenderId: "67059988654",
-            appId: "1:67059988654:web:50355f1f159516bc7cd53f"
+            messagingSenderId: "793399457851",
+            appId: "1:793399457851:web:2c4b39395d85a9769bf777"
         };
-        // iPhone Safari에서 redirect 로그인이 막히면: Netlify _redirects 프록시 + 이 값을 true 로 (보고서 참고)
-        const USE_SAME_ORIGIN_AUTH = true;
-        // AUTH_HOST_RULE_V2: Netlify(/__/auth 프록시 있음)에서만 같은 출처 사용. github.io 등 그 외 호스트는 firebaseapp.com 유지
         const HAS_AUTH_PROXY = /\.netlify\.app$/i.test(location.hostname);
-        if (USE_SAME_ORIGIN_AUTH && HAS_AUTH_PROXY) firebaseConfig.authDomain = location.host;
+        if (HAS_AUTH_PROXY) firebaseConfig.authDomain = location.host;
 
-        const CHUNK_LIMIT = 800 * 1024, CHUNK_SIZE = 700 * 1024;
-        const LAST_SYNC_KEY = 'smokingLastSyncAt';
-        const $ = id => document.getElementById(id);
-        const setStatus = (msg, kind = 'info') => {
-            const el = $('sync-status'); if (!el) return;
-            el.textContent = msg;
-            el.style.color = kind === 'error' ? '#f87171' : kind === 'ok' ? '#22c55e' : '#a1a1aa';
-        };
-        const isStandalone = () => window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-        const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        const errMsg = e => {
-            const c = (e && e.code) || '';
-            if (c.includes('popup-closed') || c.includes('cancelled-popup')) return L('로그인 창이 닫혔어요. 다시 시도해 주세요.', 'The login window was closed. Please try again.');
-            if (c.includes('unauthorized-domain')) return L('이 주소는 Firebase 로그인 허용 도메인에 없어요. (관리자 설정 필요)', 'This address is not an authorized Firebase login domain (admin setup needed).');
-            if (c.includes('network') || c === 'unavailable') return L('네트워크 연결을 확인해 주세요. 데이터는 이 기기에 안전하게 저장돼 있어요.', 'Please check your network. Your data is safely stored on this device.');
-            if (c.includes('permission-denied')) return L('클라우드 접근 권한이 없어요. 다시 로그인해 주세요.', 'No permission to access the cloud. Please log in again.');
-            if (c.includes('quota') || c.includes('resource-exhausted')) return L('클라우드 사용량 한도를 넘었어요. 잠시 후 다시 시도해 주세요.', 'Cloud usage limit exceeded. Please try again later.');
-            return L('동기화 중 문제가 생겼어요', 'Something went wrong while syncing') + (c ? ` (${c})` : '') + L('. 데이터는 이 기기에 그대로 있어요.', '. Your data is still on this device.');
-        };
+        const isIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isStandalone = () => !!(window.navigator && window.navigator.standalone === true) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+        // iOS Safari / 홈 화면 앱(PWA) 및 cross-origin GitHub Pages에서는 signInWithRedirect를 절대 호출하지 않음 (firebaseapp.com 'The requested action is invalid.' 원인 차단)
+        const CAN_REDIRECT = HAS_AUTH_PROXY && !isIOS() && !isStandalone();
 
-        let fb = null, user = null, syncing = false, pending = false, timer = null;
+        const REC_KEY = 'smokingRecordsAdvanced', GOAL_KEY = 'smokingGoalSettings', GOAL_TS = 'smokingGoalUpdatedAt';
+        const LAST_SYNC = 'smokingLastSyncAt', ENABLED_KEY = 'smokingSyncEnabled', CACHE_UID_KEY = 'smokingCacheUid';
+        const TOMB_KEY = 'smokingSyncTombstones', RES_KEY = 'smokingSyncResurrect';
+        const IMPORT_REPLACE_KEY = 'smokingImportReplacePending';
+        const REDIRECT_FLAG = 'smokingSyncRedirect';
+        const CHUNK_SIZE = 500;
+        const _ko = () => window.__lang !== 'en';
+        const _L = (k, e) => _ko() ? k : e;
 
-        async function loadFirebase() {
-            if (fb) return fb;
-            const base = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
-            const [appM, authM, fsM] = await Promise.all([
-                import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')
-            ]);
-            const app = appM.initializeApp(firebaseConfig);
-            const auth = authM.initializeAuth(app, {
-                persistence: [authM.indexedDBLocalPersistence, authM.browserLocalPersistence],
-                popupRedirectResolver: authM.browserPopupRedirectResolver
-            });
-            fb = { authM, fsM, auth, db: fsM.getFirestore(app) };
-            window.dispatchEvent(new Event('sync-ready'));
-            return fb;
+        let fb = null, fbLoading = null, currentUser = null, syncTimer = null, syncing = false, needResync = false;
+        let lastStatusText = '';
+        let lastSyncAt = null;       // P12b: 마지막 저장 시각 (메모리)
+        let cloudLoaded = false;     // 계정 기록을 한 번이라도 내려받았는지 (실패 시 빈 메모리로 계정을 덮어쓰지 않게)
+        let adoptedUid = null;
+
+        function purgeStaleRedirectSession() {
+            try {
+                sessionStorage.removeItem(REDIRECT_FLAG);
+                const toDel = [];
+                for (let i = 0; i < sessionStorage.length; i++) {
+                    const k = sessionStorage.key(i);
+                    if (k && /^firebase:(pendingRedirect|redirectUser)/i.test(k)) toDel.push(k);
+                }
+                toDel.forEach(k => sessionStorage.removeItem(k));
+            } catch (e) {}
+        }
+
+        function setStatus(msg, isErr) {
+            lastStatusText = msg || '';
+            const el = document.getElementById('sync-status');
+            if (el) {
+                el.textContent = msg || '';
+                el.className = 'text-xs mt-3 ' + (isErr ? 'text-amber-400' : 'text-zinc-400');
+            }
+            const us = document.getElementById('st-usync');
+            if (us && currentUser) {
+                us.textContent = msg || (currentUser.email || '');
+            }
         }
 
         function renderAccount() {
-            const out = $('sync-logged-out'), inn = $('sync-logged-in');
-            if (!out || !inn) return;
-            out.classList.toggle('hidden', !!user); inn.classList.toggle('hidden', !user);
-            const lo = $('logout-btn'); if (lo) lo.classList.toggle('hidden', !user);
-            if (user) {
-                $('sync-email').textContent = user.email || L('(이메일 없음)', '(no email)');
-                const t = Number(localStorage.getItem(LAST_SYNC_KEY) || 0);
-                $('sync-last').textContent = t ? new Date(t).toLocaleString(LOC(), { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : L('아직 없음', 'Not yet');
-            }
-        }
+            const out = document.getElementById('sync-logged-out');
+            const inn = document.getElementById('sync-logged-in');
+            const fGuest = document.getElementById('st-foot-guest');
+            const fUser = document.getElementById('st-foot-user');
+            const cloudSub = document.getElementById('st-cloud-sub');
+            if (currentUser) {
+                if (out) out.classList.add('hidden');
+                if (inn) inn.classList.remove('hidden');
+                if (fGuest) fGuest.classList.add('hidden');
+                if (fUser) fUser.classList.remove('hidden');
+                const em = document.getElementById('sync-email');
+                if (em) em.textContent = currentUser.email || currentUser.displayName || _L('로그인됨', 'Signed in');
+                const ts = lastSyncAt;
+                const lastEl = document.getElementById('sync-last');
+                if (lastEl) lastEl.textContent = ts ? new Date(ts).toLocaleString(_ko() ? 'ko-KR' : 'en-US') : _L('아직 없음', 'Not yet');
+                if (cloudSub) cloudSub.textContent = currentUser.email || _L('동기화 켜짐', 'Sync active');
 
-        async function readCloud(uid) {
-            const { fsM, db } = fb;
-            const snap = await fsM.getDoc(fsM.doc(db, 'users', uid, 'data', 'main'));
-            if (!snap.exists()) return { exists: false, records: [], tombstones: [], goal: null, goalTs: 0, chunkCount: 0 };
-            const d = snap.data();
-            let recs = Array.isArray(d.records) ? d.records : [];
-            const n = Number(d.chunkCount || 0);
-            if (n > 0) {
-                const parts = await Promise.all(Array.from({ length: n }, (_, i) => fsM.getDoc(fsM.doc(db, 'users', uid, 'chunks', String(i)))));
-                recs = [];
-                parts.forEach(p => { if (p.exists()) { try { recs.push(...JSON.parse(p.data().data || '[]')); } catch (e) {} } });
-            }
-            return { exists: true, records: recs, tombstones: d.tombstones || [], resurrect: d.resurrect || {}, goal: d.goal || null, goalTs: Number(d.goalUpdatedAt || 0), chunkCount: n };
-        }
-
-        async function writeCloud(uid, recs, tombstones, goal, goalTs, oldChunkCount) {
-            const { fsM, db } = fb;
-            const json = JSON.stringify(recs);
-            const bytes = new TextEncoder().encode(json).length;
-            const batch = fsM.writeBatch(db);
-            const main = { goal: goal || null, goalUpdatedAt: goalTs || 0, tombstones, resurrect: (window.__appData.getResurrect ? window.__appData.getResurrect() : {}), updatedAt: fsM.serverTimestamp(),
-                device: (isIOS() ? 'iOS' : navigator.platform || 'web') + (isStandalone() ? ' (홈화면 앱)' : ''), recordCount: recs.length };
-            let n = 0;
-            const tombBytes = new TextEncoder().encode(JSON.stringify(tombstones)).length;
-            if (bytes + tombBytes > CHUNK_LIMIT) {
-                const chunks = window.__appData.chunkRecordsJson(recs, CHUNK_SIZE);
-                n = chunks.length;
-                chunks.forEach((c, i) => batch.set(fsM.doc(db, 'users', uid, 'chunks', String(i)), { data: c, index: i }));
-                Object.assign(main, { records: [], chunkCount: n });
-            } else Object.assign(main, { records: recs, chunkCount: 0 });
-            for (let i = n; i < oldChunkCount; i++) batch.delete(fsM.doc(db, 'users', uid, 'chunks', String(i)));
-            batch.set(fsM.doc(db, 'users', uid, 'data', 'main'), main);
-            await batch.commit();   // 배치 한도 500건/10MB 이내 (청크 수가 작음)
-        }
-
-        async function syncNow(reason = '') {
-            if (!user) return;
-            if (syncing) { pending = true; return; }
-            if (!navigator.onLine) { setStatus(L('오프라인이에요. 연결되면 다시 동기화할게요.', 'You are offline. Will sync again when connected.')); return; }
-            syncing = true; setStatus(L('동기화 중…', 'Syncing…'));
-            try {
-                await loadFirebase();
-                const A = window.__appData;
-                const cloud = await readCloud(user.uid);
-                if (!A.backup()) console.warn('백업 저장 실패(용량 부족 가능)');
-                const res = A.mergeResurrect(A.getResurrect(), cloud.resurrect);   // 되돌리기로 살린 기록은 삭제 표시에서 제외
-                A.setResurrect(res);
-                let tombs = A.applyResurrect(A.mergeTombstones(A.getTombstones(), cloud.tombstones), res);
-                // V13_IMPORT_AUTH: CSV로 통째로 바꾼 뒤 첫 동기화 → 클라우드에만 있는 기록은 모두 삭제 표시 (클라우드 = 불러온 기록)
-                const importPending = localStorage.getItem(IMPORT_REPLACE_KEY);
-                if (importPending) {
-                    const localKeys = new Set(A.getRecords().map(r => A.recordKey(r)));
-                    const extra = (cloud.records || []).filter(r => r && r.datetime).map(r => A.recordKey(r)).filter(k => !localKeys.has(k) && !(Number(res[k]) > 0));
-                    tombs = A.mergeTombstones(tombs, extra);
+                const uname = document.getElementById('st-uname');
+                if (uname) uname.textContent = currentUser.displayName || currentUser.email || _L('사용자', 'User');
+                const usync = document.getElementById('st-usync');
+                if (usync) usync.textContent = lastStatusText || (ts ? _L('✓ 동기화됨', '✓ Synced') : (currentUser.email || ''));
+                const av = document.getElementById('st-av');
+                if (av) {
+                    if (currentUser.photoURL) {
+                        av.innerHTML = `<img src="${currentUser.photoURL}" alt="" referrerpolicy="no-referrer">`;
+                    } else {
+                        const ch = (currentUser.displayName || currentUser.email || 'U').trim().charAt(0).toUpperCase();
+                        av.textContent = ch || 'U';
+                    }
                 }
-                const merged = A.merge(A.getRecords(), cloud.records, tombs);
-                const dupKeys = A.merge.lastDupKeys || [];
-                if (dupKeys.length) tombs = A.mergeTombstones(tombs, dupKeys);   // V13: 다른 기기에서도 중복 id가 빠지도록
-                const g = A.mergeGoal(A.getGoal(), A.getGoalTs(), cloud.goal, cloud.goalTs);
-                await writeCloud(user.uid, merged, tombs, g.goal, g.ts, cloud.chunkCount);
-                A.setTombstones(tombs);
-                if (importPending) localStorage.removeItem(IMPORT_REPLACE_KEY);
-                const before = A.getRecords().length;
-                // 동기화 도중 추가된 로컬 기록을 잃지 않도록 현재 로컬과 한 번 더 합침
-                const finalRecs = A.merge(A.getRecords(), merged, tombs);
-                if (finalRecs.length !== merged.length) pending = true;
-                A.setRecords(finalRecs);
-                if (g.goal && g.goal !== A.getGoal()) A.setGoal(g.goal, g.ts);
-                localStorage.setItem(LAST_SYNC_KEY, String(Date.now()));
-                const added = merged.length - before;
-                setStatus(!cloud.exists ? L(`처음 동기화 완료: 기록 ${merged.length}건을 클라우드에 올렸어요.`, `First sync done: uploaded ${merged.length} records to the cloud.`) :
-                    added > 0 ? L(`동기화 완료: 다른 기기의 기록 ${added}건을 가져왔어요.`, `Sync done: got ${added} records from other devices.`) : L(`동기화 완료 (기록 ${merged.length}건)`, `Sync done (${merged.length} records)`), 'ok');
+            } else {
+                if (out) out.classList.remove('hidden');
+                if (inn) inn.classList.add('hidden');
+                if (fGuest) fGuest.classList.remove('hidden');
+                if (fUser) fUser.classList.add('hidden');
+                if (cloudSub) cloudSub.textContent = _L('로그인 안 됨', 'Not signed in');
+                setStatus('');
+            }
+            if (window.__updateGuestBarUI) window.__updateGuestBarUI();
+        }
+        window.__renderAccount = renderAccount;
+
+        function ensureFirebase() {
+            if (fb) return Promise.resolve(fb);
+            if (fbLoading) return fbLoading;
+            fbLoading = Promise.all([
+                import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-app.js`),
+                import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-auth.js`),
+                import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-firestore.js`)
+            ]).then(([appM, authM, fsM]) => {
+                const app = appM.initializeApp(firebaseConfig);
+                let auth;
+                try {
+                    auth = authM.initializeAuth(app, {
+                        persistence: [authM.indexedDBLocalPersistence, authM.browserLocalPersistence],
+                        popupRedirectResolver: authM.browserPopupRedirectResolver
+                    });
+                } catch (e) {
+                    auth = authM.getAuth(app);
+                }
+                const db = fsM.getFirestore(app);
+                fb = { appM, authM, fsM, app, auth, db };
+                return fb;
+            }).catch(e => {
+                fbLoading = null;
+                throw e;
+            });
+            return fbLoading;
+        }
+
+        function recordKey(r) {
+            return r.id != null ? 'id:' + r.id : (r.datetime + '|' + r.count + '|' + (r.note || ''));
+        }
+        function tombMapOf(t) {
+            if (!t) return {};
+            if (Array.isArray(t)) { const o = {}; t.forEach(k => { o[k] = 1; }); return o; }
+            return (typeof t === 'object') ? { ...t } : {};
+        }
+        function syncKeyOf(r) {
+            const id = (r.id !== undefined && r.id !== null && r.id !== '') ? String(r.id) : '';
+            return id ? `${id}|${r.datetime}` : `t|${r.datetime}|${r.count}|${r.note || ''}`;
+        }
+        // 메모리(계정) + 클라우드 합집합, 삭제 표시된 키 제외
+        function mergeRecords(mem, cloud, tombMap) {
+            const dead = k => !!tombMap[k];
+            const map = new Map();
+            const put = r => {
+                if (!r || typeof r !== 'object' || !r.datetime) return;
+                const k = recordKey(r);
+                if (dead(k) || dead(syncKeyOf(r)) || (r.id != null && dead(String(r.id)))) return;
+                if (!map.has(k)) map.set(k, r);
+            };
+            (mem || []).forEach(put);
+            (cloud || []).forEach(put);
+            return Array.from(map.values()).sort((a, b) => new Date(b.datetime) - new Date(a.datetime));
+        }
+
+        async function fetchCloudState(uid) {
+            const { fsM, db } = fb;
+            const mainRef = fsM.doc(db, 'users', uid, 'data', 'main');
+            const snap = await fsM.getDoc(mainRef);
+            const cloud = snap.exists() ? snap.data() : {};
+            let cloudRecs = [];
+            if (Array.isArray(cloud.records)) {
+                cloudRecs = cloud.records;
+            } else if (cloud.chunkCount > 0) {
+                const chunks = await Promise.all(
+                    Array.from({ length: cloud.chunkCount }, (_, i) => fsM.getDoc(fsM.doc(db, 'users', uid, 'data', 'chunk_' + i)))
+                );
+                chunks.forEach(s => { if (s.exists() && Array.isArray(s.data().records)) cloudRecs = cloudRecs.concat(s.data().records); });
+            }
+            return { mainRef, cloud, cloudRecs };
+        }
+
+        function applyToMemory(recs, goal, goalTs, tombs) {
+            const A = window.__appData;
+            A.setRecords(recs);
+            if (goal && typeof goal === 'object') A.setGoal(goal, goalTs || 0);
+            else A.setGoal({}, 0);
+            memTombState = tombMapOf(tombs);
+        }
+        let memTombState = {};
+
+        // P12b: 로그인 시 Firestore 계정 데이터만 내려받아 표시 (기기 기록은 읽지도 합치지도 않고 정리)
+        async function adoptCloudFirst(user) {
+            if (window.__purgeDeviceRecordKeys) window.__purgeDeviceRecordKeys();
+            if (adoptedUid === user.uid && cloudLoaded && window.__authState.mode === 'user') { renderAccount(); return; }
+            if (adoptedUid !== user.uid && window.__clearAccountMemory) window.__clearAccountMemory();
+            adoptedUid = user.uid;
+            cloudLoaded = false;
+            window.__authState = { mode: 'loading', user, sampleOn: false };
+            if (window.__clearAccountMemory) window.__clearAccountMemory();
+            if (typeof window.renderAll === 'function') window.renderAll();
+            renderAccount();
+            setStatus(_L('계정 기록 불러오는 중…', 'Loading account records…'));
+            try {
+                const { cloud, cloudRecs } = await fetchCloudState(user.uid);
+                if (!currentUser || currentUser.uid !== user.uid) return;
+                const tombs = tombMapOf(cloud.tombstones);
+                const cleanRecs = mergeRecords([], cloudRecs, tombs);
+                window.__appData.setRecords(cleanRecs);
+                window.__appData.setGoal(cloud.goalSettings && typeof cloud.goalSettings === 'object' ? cloud.goalSettings : {}, cloud.goalUpdatedAt || 0);
+                memTombState = tombs;
+                cloudLoaded = true;
+                lastSyncAt = new Date().toISOString();
+                window.__authState = { mode: 'user', user, sampleOn: false };
+                if (typeof window.renderAll === 'function') window.renderAll();
+                setStatus(_L('✓ 계정에 저장됨 (' + cleanRecs.length + '건)', '✓ Saved to account (' + cleanRecs.length + ')'));
+                renderAccount();
             } catch (e) {
-                console.error(e); setStatus(errMsg(e), 'error');
+                console.error(e);
+                if (!currentUser || currentUser.uid !== user.uid) return;
+                window.__authState = { mode: 'user', user, sampleOn: false };
+                if (typeof window.renderAll === 'function') window.renderAll();
+                setStatus(_L('계정 기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', 'Could not load your account records. Please check your internet connection.'), true);
+                renderAccount();
+            }
+        }
+
+        // 메모리 변경 → Firestore 계정 저장 (계정 최신본과 합쳐 다른 기기 변경도 반영)
+        async function syncNow() {
+            if (!currentUser || !fb || window.__authState.mode !== 'user') return false;
+            if (syncing) { needResync = true; return true; }
+            syncing = true;
+            let ok = true;
+            setStatus(_L('계정에 저장 중…', 'Saving to account…'));
+            try {
+                const { fsM, db } = fb;
+                const uid = currentUser.uid;
+                const { mainRef, cloud, cloudRecs } = await fetchCloudState(uid);
+                if (!currentUser || currentUser.uid !== uid) return false;
+                const A = window.__appData;
+                const cloudTombs = tombMapOf(cloud.tombstones);
+                const memTombsNow = {};
+                (A.getTombstones() || []).forEach(k => { memTombsNow[k] = Date.now(); });
+                const mergedTombs = cloudLoaded ? { ...cloudTombs, ...memTombState, ...memTombsNow } : { ...memTombsNow };
+                const memRecs = A.getRecords() || [];
+                const merged = cloudLoaded ? mergeRecords(memRecs, cloudRecs, mergedTombs) : memRecs.slice();
+
+                const memGoalTs = Number(A.getGoalTs() || 0);
+                const cloudGoalTs = Number(cloud.goalUpdatedAt || 0);
+                const useCloudGoal = cloudLoaded && cloud.goalSettings && cloudGoalTs > memGoalTs;
+                const finalGoal = useCloudGoal ? cloud.goalSettings : (A.getGoal() || {});
+                const finalGoalTs = useCloudGoal ? cloudGoalTs : memGoalTs;
+
+                const newChunkCount = Math.ceil(merged.length / CHUNK_SIZE);
+                const oldChunkCount = Number(cloud.chunkCount || 0);
+                const batch = fsM.writeBatch(db);
+                for (let i = 0; i < newChunkCount; i++) {
+                    batch.set(fsM.doc(db, 'users', uid, 'data', 'chunk_' + i), { records: merged.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE) });
+                }
+                for (let i = newChunkCount; i < oldChunkCount; i++) {
+                    batch.delete(fsM.doc(db, 'users', uid, 'data', 'chunk_' + i));
+                }
+                batch.set(mainRef, {
+                    chunkCount: newChunkCount,
+                    totalRecords: merged.length,
+                    tombstones: mergedTombs,
+                    goalSettings: finalGoal,
+                    goalUpdatedAt: finalGoalTs,
+                    updatedAt: fsM.serverTimestamp()
+                });
+                await batch.commit();
+                if (!currentUser || currentUser.uid !== uid) return false;
+
+                A.setRecords(merged);
+                if (useCloudGoal) A.setGoal(finalGoal, finalGoalTs);
+                memTombState = mergedTombs;
+                cloudLoaded = true;
+                lastSyncAt = new Date().toISOString();
+                if (typeof window.renderAll === 'function') window.renderAll();
+                setStatus(_L('✓ 계정에 저장됨 (' + merged.length + '건)', '✓ Saved to account (' + merged.length + ')'));
+                renderAccount();
+            } catch (e) {
+                console.error(e);
+                ok = false;
+                setStatus(_L('계정 저장 실패: 인터넷 연결을 확인해 주세요.', 'Could not save to your account. Please check your internet connection.'), true);
             } finally {
-                syncing = false; renderAccount();
-                if (pending) { pending = false; scheduleSync(); }
+                syncing = false;
+                if (needResync) { needResync = false; syncNow(); }
             }
+            return ok;
         }
 
-        function scheduleSync() { if (!user) return; clearTimeout(timer); timer = setTimeout(() => syncNow('auto'), 2500); }
-
-        // ===== 로그인: 팝업 우선 (클릭 핸들러에서 await 없이 바로 호출) =====
-        const PENDING_KEY = 'smokingSyncRedirect', PENDING_MS = 8000;
-        let pendingTimer = null;
-        const safariMsg = () => L('홈 화면 앱에서는 구글 로그인이 막혀 있어요. Safari 탭에서 이 주소를 열어 로그인해 주세요. 로그인 후에는 홈 화면 앱에서도 동기화돼요.', 'Google login is blocked in the home-screen app. Please open this address in a Safari tab and log in there; sync will then work in the home-screen app too.');
-        function clearPending() {
-            try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
-            clearTimeout(pendingTimer);
-            const b = $('login-pending'); if (b) b.remove();
+        function scheduleSync() {
+            if (!currentUser || window.__authState.mode !== 'user') return;
+            clearTimeout(syncTimer);
+            syncTimer = setTimeout(syncNow, 1500);
         }
-        function showPending() {
-            clearTimeout(pendingTimer);
-            let b = $('login-pending');
-            if (!b) {
-                b = document.createElement('div'); b.id = 'login-pending'; b.className = 'login-pending'; b.setAttribute('role', 'status');
-                b.innerHTML = `<span class="lp-txt"></span><button type="button" class="lp-retry"></button><button type="button" class="lp-skip"></button>`;
-                b.querySelector('.lp-retry').onclick = () => { clearPending(); login(); };
-                b.querySelector('.lp-skip').onclick = () => {
-                    clearPending();
-                    try { localStorage.setItem('smokingStartSkipped', '1'); } catch (e) {}
-                    const st = $('startScr'); if (st) st.hidden = true;
-                };
-                document.body.appendChild(b);
+
+        function attachAuthListener() {
+            const { authM, auth } = fb;
+            if (auth.__smokesBound) return;
+            auth.__smokesBound = true;
+            authM.onAuthStateChanged(auth, user => {
+                currentUser = user;
+                window.dispatchEvent(new CustomEvent('sync-auth', { detail: { user } }));
+                if (user) {
+                    adoptCloudFirst(user);
+                } else {
+                    adoptedUid = null; cloudLoaded = false; memTombState = {}; lastSyncAt = null;
+                    if (window.__clearAccountMemory) window.__clearAccountMemory();
+                    if (window.__purgeDeviceRecordKeys) window.__purgeDeviceRecordKeys();
+                    window.__authState = { mode: 'guest', user: null, sampleOn: false };
+                    if (typeof window.loadData === 'function') window.loadData();
+                    if (typeof window.renderAll === 'function') window.renderAll();
+                    renderAccount();
+                }
+            });
+        }
+
+        function login(opts) {
+            const forcePopup = !!(opts && opts.forcePopup);
+            if (location.protocol === 'file:') {
+                alert(_L('로컬 파일에서는 구글 로그인을 쓸 수 없어요. 웹 주소에서 열어 주세요.', 'Google sign-in does not work from a local file. Please open the web URL.'));
+                return;
             }
-            b.querySelector('.lp-txt').textContent = L('구글 로그인 확인 중…', 'Checking Google login…');
-            b.querySelector('.lp-retry').textContent = L('다시 시도', 'Retry');
-            b.querySelector('.lp-skip').textContent = L('로그인 없이 사용', 'Use without login');
-            pendingTimer = setTimeout(clearPending, PENDING_MS);   // 8초 후 자동 해제
-        }
-        function markPending() { try { sessionStorage.setItem(PENDING_KEY, String(Date.now())); } catch (e) {} showPending(); }
-
-        function onUser(u) {
-            user = u; renderAccount(); window.dispatchEvent(new CustomEvent('sync-auth', { detail: { user: u || null } }));
-            if (u) { localStorage.setItem('smokingSyncEnabled', '1'); clearPending(); syncNow('login'); }
-        }
-        function ensureWatch() {
-            if (window.__syncWatching || !fb) return;
-            window.__syncWatching = true;
-            fb.authM.onAuthStateChanged(fb.auth, onUser);
-        }
-
-        function login() {
-            if (!fb) {   // SDK가 아직 없으면 불러오기만 하고 한 번 더 누르게 함 (await 후 팝업은 Safari가 차단)
-                setStatus(L('로그인 준비 중… 잠시 후 다시 눌러 주세요.', 'Preparing login… please tap again in a moment.'));
-                loadFirebase().then(() => { ensureWatch(); setStatus(L('준비됐어요. 로그인 버튼을 다시 눌러 주세요.', 'Ready. Please tap the login button again.')); }).catch(e => setStatus(errMsg(e), 'error'));
-                return false;
+            if (isStandalone() && !forcePopup) {
+                if (window.showAuthRecoveryModal) window.showAuthRecoveryModal('standalone');
+                return;
             }
+            if (!fb) {
+                setStatus(_L('로그인 준비 중… 잠시 후 다시 눌러 주세요.', 'Preparing sign-in… Please tap again.'));
+                ensureFirebase().then(() => {
+                    attachAuthListener();
+                    setStatus(_L('준비가 끝났어요. 한 번 더 눌러 주세요.', 'Ready. Please tap sign-in again.'));
+                }).catch(() => setStatus(_L('로그인 기능을 불러오지 못했어요. 인터넷을 확인해 주세요.', 'Could not load sign-in. Check your connection.'), true));
+                return;
+            }
+            attachAuthListener();
+            purgeStaleRedirectSession();
             const { authM, auth } = fb;
             const provider = new authM.GoogleAuthProvider();
             provider.setCustomParameters({ prompt: 'select_account' });
-            if (window.smokesGa) window.smokesGa('login_start');   // 로그인 시도 횟수만 (계정 정보 X)
-            authM.signInWithPopup(auth, provider).then(() => { ensureWatch(); }).catch(e => {
-                const c = (e && e.code) || '';
-                if (c.includes('operation-not-supported-in-environment')) {
-                    markPending();
-                    setStatus(L('구글 로그인 페이지로 이동할게요…', 'Going to the Google login page…'));
-                    authM.signInWithRedirect(auth, provider).catch(err => {
-                        console.error(err); clearPending();
-                        setStatus(isStandalone() ? safariMsg() : errMsg(err), 'error');
+            setStatus(_L('로그인 창을 여는 중…', 'Opening sign-in window…'));
+            // 클릭 이벤트 안에서 await 없이 즉시 signInWithPopup 호출 (Safari 팝업 차단 방지)
+            authM.signInWithPopup(auth, provider).then(() => {
+                if (window.closeSettingsDrawer) window.closeSettingsDrawer();
+            }).catch(e => {
+                const code = (e && e.code) || '';
+                if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+                    setStatus('');
+                    return;
+                }
+                if (CAN_REDIRECT && (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-environment')) {
+                    try { sessionStorage.setItem(REDIRECT_FLAG, '1'); } catch {}
+                    authM.signInWithRedirect(auth, provider).catch(() => {
+                        if (window.showAuthRecoveryModal) window.showAuthRecoveryModal(code);
                     });
-                } else if (c.includes('popup-blocked')) {
-                    setStatus(L('팝업이 막혔어요. 로그인 버튼을 한 번 더 눌러 주세요.', 'The popup was blocked. Please tap the login button again.'), 'error');
-                } else { console.error(e); setStatus(isStandalone() && c.includes('internal') ? safariMsg() : errMsg(e), 'error'); }
+                    return;
+                }
+                // iOS Safari / GitHub Pages에서는 signInWithRedirect로 보내지 않고 복구 안내 모달을 표시
+                setStatus(_L('로그인 창을 열지 못했어요. Safari에서 열어 다시 시도해 주세요.', 'Could not open sign-in window. Try opening in Safari.'), true);
+                if (window.showAuthRecoveryModal) window.showAuthRecoveryModal(code || 'popup');
             });
-            ensureWatch();
-            return true;
         }
 
         async function logout() {
-            if (!confirm(L('로그아웃할까요?\n이 기기의 기록은 그대로 남아 있어요.', 'Log out?\nRecords on this device will stay.'))) return;
-            try { const { authM, auth } = await loadFirebase(); await authM.signOut(auth); setStatus(L('로그아웃했어요. 기록은 이 기기에 그대로 있어요.', 'Logged out. Records stay on this device.')); }
-            catch (e) { setStatus(errMsg(e), 'error'); }
+            if (!fb || !currentUser) return;
+            if (!confirm(_L('로그아웃할까요?\n기록은 계정에 안전하게 보관되고, 앱은 빈 화면이 돼요.', 'Log out?\nYour records stay safely in your account, and the app will be empty.'))) return;
+            try {
+                if (navigator.onLine && !syncing) await syncNow();
+            } catch (e) {}
+            try {
+                await fb.authM.signOut(fb.auth);
+            } catch (e) {
+                console.error(e);
+            }
+            purgeStaleRedirectSession();
+            if (window.__clearActiveLocalCache) window.__clearActiveLocalCache();
+            currentUser = null;
+            window.__authState = { mode: 'guest', user: null, sampleOn: false };
+            if (typeof window.loadData === 'function') window.loadData();
+            if (typeof window.renderAll === 'function') window.renderAll();
+            renderAccount();
+            if (window.closeSettingsDrawer) window.closeSettingsDrawer();
+            if (window.showToast) window.showToast(_L('로그아웃했어요.', 'Logged out.'));
         }
-
-        window.__renderAccount = renderAccount;
-        window.CloudSync = { login, logout, syncNow: () => syncNow('manual'), notifyChange: scheduleSync };
 
         async function boot() {
-            renderAccount();
-            const wasLoggedIn = localStorage.getItem('smokingSyncEnabled') === '1';
-            const pendingNow = !!sessionStorage.getItem(PENDING_KEY);
-            if (pendingNow) showPending();
-            if (!wasLoggedIn && !/[?&](apiKey|state)=/.test(location.search + location.hash) && !pendingNow) {
-                window.dispatchEvent(new CustomEvent('sync-auth', { detail: { user: null } }));
-                // 팝업을 클릭 즉시 열 수 있도록 SDK를 미리 불러둠 (실패해도 앱 사용에는 영향 없음)
-                loadFirebase().then(ensureWatch).catch(() => {});
-                return;
-            }
+            if (location.protocol === 'file:') return;
             try {
-                const { authM, auth } = await loadFirebase();
-                authM.getRedirectResult(auth).catch(e => { console.error(e); clearPending(); setStatus(isStandalone() ? safariMsg() : errMsg(e), 'error'); });
-                window.__syncWatching = true;
-                authM.onAuthStateChanged(auth, u => {
-                    onUser(u);
-                    if (!u) localStorage.removeItem('smokingSyncEnabled');
-                });
-            } catch (e) { if (wasLoggedIn) setStatus(L('오프라인이라 동기화를 잠시 쉬어요. 기록은 정상 저장돼요.', 'Offline, so sync is paused. Records are still saved.')); }
+                await ensureFirebase();
+                attachAuthListener();
+                // 이전 버전에서 남은 redirect 결과가 있으면 안전하게 정리 (실패해도 사용자 차단 금지)
+                try {
+                    await fb.authM.getRedirectResult(fb.auth);
+                } catch (e) {
+                    purgeStaleRedirectSession();
+                }
+            } catch (e) {
+                // 오프라인 등일 때는 게스트 빈 화면으로 조용히 유지
+            }
         }
-        window.addEventListener('online', () => { if (user) scheduleSync(); });
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+        window.CloudSync = { login, logout, syncNow, scheduleSync };
+        window.addEventListener('online', () => { if (currentUser) syncNow(); });
+        window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && currentUser) syncNow(); });
+        boot();
     </script>
 </body>
 </html>
