@@ -530,6 +530,34 @@
             display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
         }
         html.light .sm-modal-sec { background: #f5f5f4; border-color: #d6d3d1; color: #1c1917; }
+
+        /* ===== P13: 이메일·비밀번호 로그인 폼 ===== */
+        .em-form { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+        .em-title { font-size: 13px; font-weight: 700; color: #e4e4e7; margin-bottom: 2px; }
+        html.light .em-title { color: #1c1917; }
+        .em-lbl { font-size: 12px; color: #a1a1aa; margin-top: 4px; }
+        html.light .em-lbl { color: #57534e; }
+        .em-inp {
+            width: 100%; min-height: 42px; padding: 9px 12px; border-radius: 12px;
+            border: 1px solid #3f3f46; background: #18181b; color: #f4f4f5; font-size: 15px; outline: none;
+        }
+        .em-inp:focus { border-color: #14b8a6; }
+        html.light .em-inp { background: #fff; border-color: #d6d3d1; color: #1c1917; }
+        .em-submit { width: 100%; margin-top: 8px; }
+        .em-links { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+        .em-link { border: 0; background: transparent; color: #5eead4; font-size: 12px; font-weight: 600; padding: 6px 0; cursor: pointer; }
+        html.light .em-link { color: #0f766e; }
+        .em-msg { font-size: 12px; line-height: 1.45; margin: 2px 0 0; color: #fbbf24; min-height: 0; }
+        .em-msg.ok { color: #5eead4; }
+        html.light .em-msg { color: #b45309; }
+        html.light .em-msg.ok { color: #0f766e; }
+        .em-msg:empty { display: none; }
+        .em-note { font-size: 11px; line-height: 1.45; color: #a1a1aa; margin: 4px 0 0; }
+        html.light .em-note { color: #78716c; }
+        .em-or { display: flex; align-items: center; gap: 10px; margin: 12px 0; color: #71717a; font-size: 11px; }
+        .em-or::before, .em-or::after { content: ''; flex: 1; height: 1px; background: #3f3f46; }
+        html.light .em-or::before, html.light .em-or::after { background: #e7e5e4; }
+        #login-modal .sm-modal { max-height: calc(100vh - 40px); overflow-y: auto; }
     </style>
 </head>
 <body class="bg-zinc-950 text-white">
@@ -567,7 +595,7 @@
             </div>
             <div class="sm-sbar-acts">
                 <button type="button" id="guest-sample-btn" class="sm-sbtn" onclick="toggleGuestSample()" data-i18n="guestSampleShow">예시 데이터 보기</button>
-                <button type="button" id="guest-login-btn" class="sm-sbtn pri" onclick="window.CloudSync ? CloudSync.login() : openSettingsDrawer('cloud')" data-i18n="guestLoginBtn">로그인</button>
+                <button type="button" id="guest-login-btn" class="sm-sbtn pri" onclick="openLoginModal('guestbar')" data-i18n="guestLoginBtn">로그인</button>
             </div>
         </div>
 
@@ -867,7 +895,24 @@
                 <div id="st-panel-cloud" class="st-panel">
                     <div class="st-card">
                         <div id="sync-logged-out">
-                            <p class="text-sm text-zinc-400 mb-3" data-i18n="syncDescV27">Google로 로그인하면 클라우드에 기록이 안전하게 저장되고 여러 기기에서 함께 볼 수 있어요. 비로그인 상태에서는 기기에 저장되지 않아요.</p>
+                            <p class="text-sm text-zinc-400 mb-3" data-i18n="syncDescV28">로그인하면 기록이 내 계정에 안전하게 저장되고 여러 기기에서 함께 볼 수 있어요. 비로그인 상태에서는 기기에 저장되지 않아요.</p>
+                            <form class="em-form" data-em-form="drawer" novalidate onsubmit="return window.emailAuthSubmit ? emailAuthSubmit(event, 'drawer') : false">
+                                <div class="em-title" data-i18n="emTitle">이메일로 로그인 / 회원가입</div>
+                                <label class="em-lbl" for="em-email-drawer" data-i18n="emEmail">이메일</label>
+                                <input class="em-inp" type="email" id="em-email-drawer" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com">
+                                <div data-em-pwrow>
+                                    <label class="em-lbl" for="em-pw-drawer" data-i18n="emPw">비밀번호</label>
+                                    <input class="em-inp" type="password" id="em-pw-drawer" name="password" autocomplete="current-password" placeholder="6자 이상" data-i18n-ph="emPwPh">
+                                </div>
+                                <button type="submit" class="st-act-btn pri em-submit" data-em-submit>로그인</button>
+                                <div class="em-links">
+                                    <button type="button" class="em-link" data-em-toggle onclick="emailAuthToggleMode('drawer')">처음이신가요? 회원가입</button>
+                                    <button type="button" class="em-link" data-em-reset onclick="emailAuthResetMode('drawer')">비밀번호를 잊으셨나요?</button>
+                                </div>
+                                <p class="em-msg" data-em-msg role="status" aria-live="polite"></p>
+                                <p class="em-note" data-i18n="emNote">이메일 계정은 기존 Google 계정 기록과 별개예요. 기존 기록은 CSV 업로드로 옮길 수 있어요.</p>
+                            </form>
+                            <div class="em-or"><span data-i18n="emOr">또는</span></div>
                             <button type="button" onclick="window.CloudSync ? CloudSync.login() : alert(L('동기화 기능을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', 'Couldn\'t load sync. Please check your internet connection.'))" class="st-gbtn">
                                 <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
                                 <span data-i18n="startLogin">Google로 로그인</span>
@@ -935,9 +980,9 @@
         <!-- 서랍 하단 고정 바 -->
         <div class="st-foot">
             <div id="st-foot-guest">
-                <button type="button" class="st-gbtn" onclick="window.CloudSync ? CloudSync.login() : openSettingsSub('cloud')">
-                    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
-                    <span data-i18n="startLogin">Google로 로그인</span>
+                <button type="button" id="st-foot-login" class="st-gbtn" onclick="closeSettingsDrawer(); openLoginModal('foot')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+                    <span data-i18n="loginAny">로그인</span>
                 </button>
                 <div class="st-fnote" data-i18n="stFootNote">로그인하면 기록이 안전하게 저장돼요.</div>
             </div>
@@ -954,13 +999,30 @@
         </div>
     </aside>
 
-    <!-- P12: 비로그인 저장 시도 시 로그인 안내 모달 -->
+    <!-- P13: 로그인 모달 — 이메일·비밀번호 로그인/회원가입/재설정 + Google 로그인 -->
     <div id="login-modal" class="sm-modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="login-modal-title" onclick="if(event.target===this)closeLoginModal()">
         <div class="sm-modal">
-            <h3 id="login-modal-title" data-i18n="loginReqTitle">로그인이 필요해요</h3>
-            <p data-i18n="loginReqDesc">기록을 저장하려면 Google로 로그인해 주세요. 로그인 없이도 상단의 「예시 데이터 보기」로 화면을 둘러볼 수 있어요.</p>
+            <h3 id="login-modal-title" data-i18n="loginTitle">로그인</h3>
+            <p data-i18n="loginDesc">로그인하면 기록이 내 계정에 저장돼요. 로그인 없이도 상단의 「예시 데이터 보기」로 둘러볼 수 있어요.</p>
+            <form class="em-form" data-em-form="modal" novalidate onsubmit="return window.emailAuthSubmit ? emailAuthSubmit(event, 'modal') : false">
+                                <div class="em-title" data-i18n="emTitle">이메일로 로그인 / 회원가입</div>
+                                <label class="em-lbl" for="em-email-modal" data-i18n="emEmail">이메일</label>
+                                <input class="em-inp" type="email" id="em-email-modal" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com">
+                                <div data-em-pwrow>
+                                    <label class="em-lbl" for="em-pw-modal" data-i18n="emPw">비밀번호</label>
+                                    <input class="em-inp" type="password" id="em-pw-modal" name="password" autocomplete="current-password" placeholder="6자 이상" data-i18n-ph="emPwPh">
+                                </div>
+                                <button type="submit" class="st-act-btn pri em-submit" data-em-submit>로그인</button>
+                                <div class="em-links">
+                                    <button type="button" class="em-link" data-em-toggle onclick="emailAuthToggleMode('modal')">처음이신가요? 회원가입</button>
+                                    <button type="button" class="em-link" data-em-reset onclick="emailAuthResetMode('modal')">비밀번호를 잊으셨나요?</button>
+                                </div>
+                                <p class="em-msg" data-em-msg role="status" aria-live="polite"></p>
+                                <p class="em-note" data-i18n="emNote">이메일 계정은 기존 Google 계정 기록과 별개예요. 기존 기록은 CSV 업로드로 옮길 수 있어요.</p>
+                            </form>
+                            <div class="em-or"><span data-i18n="emOr">또는</span></div>
             <div class="sm-modal-acts">
-                <button type="button" class="st-gbtn" onclick="closeLoginModal(); if(window.CloudSync) CloudSync.login();">
+                <button type="button" class="st-gbtn" onclick="if(window.CloudSync) CloudSync.login();">
                     <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
                     <span data-i18n="startLogin">Google로 로그인</span>
                 </button>
@@ -969,15 +1031,14 @@
         </div>
     </div>
 
-    <!-- P12: iOS Safari / 홈 화면 앱(PWA) 로그인 복구 안내 모달 -->
+    <!-- P13: Google 로그인 실패 시 안내 (이메일 로그인 우선) -->
     <div id="auth-recovery-modal" class="sm-modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="auth-rec-title" onclick="if(event.target===this)closeAuthRecoveryModal()">
         <div class="sm-modal">
-            <h3 id="auth-rec-title" data-i18n="authRecTitle">Safari에서 열어 로그인해 주세요</h3>
-            <p id="auth-rec-desc" data-i18n="authRecDesc">아이폰 홈 화면 앱이나 팝업 차단 환경에서는 Google 로그인 창이 중간에 끊길 수 있어요. 일반 Safari에서 열면 바로 로그인돼요.</p>
+            <h3 id="auth-rec-title" data-i18n="authRecTitle">Google 로그인을 마치지 못했어요</h3>
+            <p id="auth-rec-desc" data-i18n="authRecDesc">Google 로그인 창이 중간에 끊겼어요. 이메일로 로그인하면 팝업 없이 바로 로그인돼요.</p>
             <div class="sm-modal-acts">
-                <a id="auth-rec-open" href="https://jonghun9982-crypto.github.io/smokes/" target="_blank" rel="noopener" class="st-act-btn pri" data-i18n="authRecOpen">Safari에서 열기</a>
+                <button type="button" id="auth-rec-email" class="st-act-btn pri" onclick="closeAuthRecoveryModal(); openLoginModal('recovery');" data-i18n="authRecEmail">이메일로 로그인하기</button>
                 <button type="button" id="auth-rec-copy" class="sm-modal-sec" onclick="copyOfficialUrl()" data-i18n="authRecCopy">주소 복사</button>
-                <button type="button" id="auth-rec-retry" class="sm-modal-sec" onclick="closeAuthRecoveryModal(); if(window.CloudSync) CloudSync.login({ forcePopup: true });" data-i18n="authRecRetry">팝업으로 다시 시도</button>
                 <button type="button" class="sm-modal-sec" onclick="closeAuthRecoveryModal()" data-i18n="cancel">취소</button>
             </div>
         </div>
@@ -1119,9 +1180,12 @@
         }
         window.toggleGuestSample = toggleGuestSample;
 
-        function openLoginModal() {
+        function openLoginModal(from) {
             const m = document.getElementById('login-modal');
             if (m) m.classList.remove('hidden');
+            if (window.refreshEmailForms) window.refreshEmailForms();
+            const inp = document.getElementById('em-email-modal');
+            if (inp && from !== 'guest-required') { try { setTimeout(() => inp.focus({ preventScroll: true }), 50); } catch (e) {} }
         }
         function closeLoginModal() {
             const m = document.getElementById('login-modal');
@@ -1135,13 +1199,8 @@
             const title = document.getElementById('auth-rec-title');
             const desc = document.getElementById('auth-rec-desc');
             if (title && desc) {
-                if (reason === 'standalone') {
-                    title.textContent = L('Safari에서 열어 로그인해 주세요', 'Open in Safari to sign in');
-                    desc.textContent = L('아이폰 홈 화면 앱에서는 Google 로그인 세션이 중간에 끊길 수 있어요. 아래 버튼으로 일반 Safari에서 열어 로그인해 주세요.', 'Google sign-in sessions can drop in iPhone Home Screen apps. Open Smokes in regular Safari below to sign in.');
-                } else {
-                    title.textContent = L('로그인 창을 열지 못했어요', 'Could not open sign-in window');
-                    desc.textContent = L('팝업이 차단되었거나 브라우저에서 로그인 창이 막혔어요. 팝업 허용 후 다시 시도하거나, Safari 새 탭에서 열어 로그인해 주세요.', 'The sign-in popup was blocked or interrupted. Allow popups and retry, or open Smokes in a regular Safari tab.');
-                }
+                title.textContent = L('Google 로그인을 마치지 못했어요', 'Google sign-in did not finish');
+                desc.textContent = L('Google 로그인 창이 열리지 않았거나 중간에 끊겼어요. 「이메일로 로그인하기」를 누르면 팝업 없이 바로 로그인·회원가입할 수 있어요.', 'The Google sign-in window did not open or was interrupted. Tap "Sign in with email" to sign in or sign up without a popup.');
             }
             if (m) m.classList.remove('hidden');
         }
@@ -1161,6 +1220,90 @@
         window.showAuthRecoveryModal = showAuthRecoveryModal;
         window.closeAuthRecoveryModal = closeAuthRecoveryModal;
         window.copyOfficialUrl = copyOfficialUrl;
+
+
+        // ===== P13: 이메일·비밀번호 로그인 폼 (로그인 / 회원가입 / 비밀번호 재설정) =====
+        const emMode = { modal: 'login', drawer: 'login' };
+        function emForms() { return Array.from(document.querySelectorAll('[data-em-form]')); }
+        function refreshEmailForms() {
+            emForms().forEach(f => {
+                const sfx = f.getAttribute('data-em-form');
+                const mode = emMode[sfx] || 'login';
+                const submit = f.querySelector('[data-em-submit]');
+                const toggle = f.querySelector('[data-em-toggle]');
+                const reset = f.querySelector('[data-em-reset]');
+                const pwRow = f.querySelector('[data-em-pwrow]');
+                const pw = f.querySelector('input[type="password"]');
+                if (pwRow) pwRow.style.display = mode === 'reset' ? 'none' : '';
+                if (pw) pw.autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
+                if (submit) submit.textContent = mode === 'signup' ? L('회원가입', 'Sign up') : mode === 'reset' ? L('재설정 메일 보내기', 'Send reset email') : L('로그인', 'Sign in');
+                if (toggle) toggle.textContent = mode === 'signup' ? L('이미 계정이 있나요? 로그인', 'Already have an account? Sign in') : L('처음이신가요? 회원가입', 'New here? Sign up');
+                if (reset) reset.textContent = mode === 'reset' ? L('로그인으로 돌아가기', 'Back to sign in') : L('비밀번호를 잊으셨나요?', 'Forgot password?');
+            });
+        }
+        window.refreshEmailForms = refreshEmailForms;
+        function emSetMsg(sfx, msg, ok) {
+            const f = document.querySelector(`[data-em-form="${sfx}"]`);
+            const m = f && f.querySelector('[data-em-msg]');
+            if (m) { m.textContent = msg || ''; m.classList.toggle('ok', !!ok); }
+        }
+        function emailAuthToggleMode(sfx) { emMode[sfx] = emMode[sfx] === 'signup' ? 'login' : 'signup'; emSetMsg(sfx, ''); refreshEmailForms(); }
+        function emailAuthResetMode(sfx) { emMode[sfx] = emMode[sfx] === 'reset' ? 'login' : 'reset'; emSetMsg(sfx, ''); refreshEmailForms(); }
+        window.emailAuthToggleMode = emailAuthToggleMode;
+        window.emailAuthResetMode = emailAuthResetMode;
+
+        function emailAuthErrorText(code) {
+            switch (code) {
+                case 'auth/invalid-email': return L('이메일 형식이 올바르지 않아요. 다시 확인해 주세요.', 'That email address doesn\'t look right. Please check it.');
+                case 'auth/missing-password': return L('비밀번호를 입력해 주세요.', 'Please enter your password.');
+                case 'auth/invalid-credential': case 'auth/wrong-password': case 'auth/user-not-found': case 'auth/invalid-login-credentials':
+                    return L('이메일 또는 비밀번호가 맞지 않아요. 처음이시면 「회원가입」을 눌러 주세요.', 'Email or password is incorrect. If you\'re new, tap "Sign up".');
+                case 'auth/email-already-in-use': return L('이미 가입된 이메일이에요. 「로그인」으로 바꿔서 로그인해 주세요.', 'This email is already registered. Switch to "Sign in".');
+                case 'auth/weak-password': return L('비밀번호는 6자 이상으로 정해 주세요.', 'Please use a password of at least 6 characters.');
+                case 'auth/operation-not-allowed': return L('이메일 로그인이 아직 켜져 있지 않아요. Google로 로그인해 주세요.', 'Email sign-in is not enabled yet. Please use Google sign-in.');
+                case 'auth/too-many-requests': return L('시도가 너무 많았어요. 잠시 후 다시 시도해 주세요.', 'Too many attempts. Please try again later.');
+                case 'auth/network-request-failed': return L('인터넷 연결을 확인해 주세요.', 'Please check your internet connection.');
+                case 'auth/user-disabled': return L('사용할 수 없는 계정이에요.', 'This account has been disabled.');
+                default: return L('로그인하지 못했어요. 잠시 후 다시 시도해 주세요.', 'Could not sign in. Please try again.');
+            }
+        }
+
+        async function emailAuthSubmit(ev, sfx) {
+            if (ev) ev.preventDefault();
+            const f = document.querySelector(`[data-em-form="${sfx}"]`);
+            if (!f) return false;
+            const email = String(f.querySelector('input[type="email"]').value || '').trim();
+            const pwEl = f.querySelector('input[type="password"]');
+            const pw = pwEl ? String(pwEl.value || '') : '';
+            const mode = emMode[sfx] || 'login';
+            if (!email) { emSetMsg(sfx, L('이메일을 입력해 주세요.', 'Please enter your email.')); return false; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emSetMsg(sfx, emailAuthErrorText('auth/invalid-email')); return false; }
+            if (mode !== 'reset' && !pw) { emSetMsg(sfx, emailAuthErrorText('auth/missing-password')); return false; }
+            if (mode === 'signup' && pw.length < 6) { emSetMsg(sfx, emailAuthErrorText('auth/weak-password')); return false; }
+            if (!window.CloudSync || !window.CloudSync.emailAuth) { emSetMsg(sfx, L('로그인 기능을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', 'Could not load sign-in. Please check your internet connection.')); return false; }
+            const btn = f.querySelector('[data-em-submit]');
+            if (btn) btn.disabled = true;
+            emSetMsg(sfx, mode === 'reset' ? L('재설정 메일을 보내는 중…', 'Sending reset email…') : L('처리 중…', 'Working…'), true);
+            try {
+                await window.CloudSync.emailAuth(mode, email, pw);
+                if (mode === 'reset') {
+                    emSetMsg(sfx, L('비밀번호 재설정 메일을 보냈어요. 메일함(스팸함 포함)을 확인해 주세요.', 'Password reset email sent. Please check your inbox (and spam folder).'), true);
+                } else {
+                    emSetMsg(sfx, '');
+                    if (pwEl) pwEl.value = '';
+                    closeLoginModal();
+                    if (window.closeSettingsDrawer) window.closeSettingsDrawer();
+                    if (window.smokesGa) window.smokesGa(mode === 'signup' ? 'email_signup' : 'email_login');
+                }
+            } catch (e) {
+                emSetMsg(sfx, emailAuthErrorText((e && e.code) || ''));
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+            return false;
+        }
+        window.emailAuthSubmit = emailAuthSubmit;
+        try { refreshEmailForms(); } catch (e) {}
 
         function requireSignedIn() {
             if (window.__authState.mode === 'user') return true;
@@ -3157,6 +3300,14 @@
 
         // ===== 화면 설정: 테마 · 언어 =====
         const I18N = {
+            loginAny: ['로그인', 'Sign in'],
+            loginTitle: ['로그인', 'Sign in'],
+            loginDesc: ['로그인하면 기록이 내 계정에 저장돼요. 로그인 없이도 상단의 「예시 데이터 보기」로 둘러볼 수 있어요.', 'Sign in to save records to your account. You can still browse with "View sample data" above.'],
+            syncDescV28: ['로그인하면 기록이 내 계정에 안전하게 저장되고 여러 기기에서 함께 볼 수 있어요. 비로그인 상태에서는 기기에 저장되지 않아요.', 'Sign in to save your records safely to your account and use them across devices. Nothing is saved on this device while signed out.'],
+            emTitle: ['이메일로 로그인 / 회원가입', 'Email sign-in / sign-up'],
+            emEmail: ['이메일', 'Email'], emPw: ['비밀번호', 'Password'], emPwPh: ['6자 이상', 'At least 6 characters'],
+            emNote: ['이메일 계정은 기존 Google 계정 기록과 별개예요. 기존 기록은 CSV 업로드로 옮길 수 있어요.', 'An email account is separate from your existing Google account records. You can move old records with CSV upload.'],
+            emOr: ['또는', 'or'],
             stBannerSub: ['설정 · 계정', 'Settings · Account'],
             stSearchPh: ['설정 검색', 'Search settings'],
             stGrpAcc: ['계정', 'Account'], stGrpApp: ['앱', 'App'], stGrpData: ['데이터', 'Data'], stGrpInfo: ['정보', 'Info'],
@@ -3273,6 +3424,7 @@
             const mb = document.getElementById('menu-btn'); if (mb) mb.setAttribute('aria-label', L('설정 열기', 'Open settings'));
             if (window.updateSettingsDrawerMeta) window.updateSettingsDrawerMeta();
             if (window.__updateGuestBarUI) window.__updateGuestBarUI();
+            if (window.refreshEmailForms) window.refreshEmailForms();
         }
 
         // ===== P12: 왼쪽 ☰ 설정 서랍 제어 =====
@@ -3575,6 +3727,7 @@
                 setStatus('');
             }
             if (window.__updateGuestBarUI) window.__updateGuestBarUI();
+            if (window.refreshEmailForms) window.refreshEmailForms();
         }
         window.__renderAccount = renderAccount;
 
@@ -3774,6 +3927,8 @@
                 currentUser = user;
                 window.dispatchEvent(new CustomEvent('sync-auth', { detail: { user } }));
                 if (user) {
+                    if (window.closeLoginModal) window.closeLoginModal();
+                    if (window.closeAuthRecoveryModal) window.closeAuthRecoveryModal();
                     adoptCloudFirst(user);
                 } else {
                     adoptedUid = null; cloudLoaded = false; memTombState = {}; lastSyncAt = null;
@@ -3791,10 +3946,6 @@
             const forcePopup = !!(opts && opts.forcePopup);
             if (location.protocol === 'file:') {
                 alert(_L('로컬 파일에서는 구글 로그인을 쓸 수 없어요. 웹 주소에서 열어 주세요.', 'Google sign-in does not work from a local file. Please open the web URL.'));
-                return;
-            }
-            if (isStandalone() && !forcePopup) {
-                if (window.showAuthRecoveryModal) window.showAuthRecoveryModal('standalone');
                 return;
             }
             if (!fb) {
@@ -3827,8 +3978,8 @@
                     });
                     return;
                 }
-                // iOS Safari / GitHub Pages에서는 signInWithRedirect로 보내지 않고 복구 안내 모달을 표시
-                setStatus(_L('로그인 창을 열지 못했어요. Safari에서 열어 다시 시도해 주세요.', 'Could not open sign-in window. Try opening in Safari.'), true);
+                // iOS Safari / GitHub Pages에서는 signInWithRedirect로 보내지 않고, 이메일 로그인을 권하는 안내 모달을 표시
+                setStatus(_L('Google 로그인을 마치지 못했어요. 이메일로 로그인해 주세요.', 'Google sign-in did not finish. Please sign in with email.'), true);
                 if (window.showAuthRecoveryModal) window.showAuthRecoveryModal(code || 'popup');
             });
         }
@@ -3871,7 +4022,20 @@
             }
         }
 
-        window.CloudSync = { login, logout, syncNow, scheduleSync };
+        // P13: 이메일·비밀번호 (팝업·리다이렉트 없음 → iPhone 홈 화면 앱에서도 동작)
+        async function emailAuth(mode, email, pw) {
+            await ensureFirebase();
+            attachAuthListener();
+            const { authM, auth } = fb;
+            if (mode === 'signup') return authM.createUserWithEmailAndPassword(auth, email, pw);
+            if (mode === 'reset') {
+                try { authM.useDeviceLanguage && auth.languageCode === undefined && (auth.languageCode = window.__lang === 'en' ? 'en' : 'ko'); } catch (e) {}
+                return authM.sendPasswordResetEmail(auth, email);
+            }
+            return authM.signInWithEmailAndPassword(auth, email, pw);
+        }
+
+        window.CloudSync = { login, logout, syncNow, scheduleSync, emailAuth };
         window.addEventListener('online', () => { if (currentUser) syncNow(); });
         window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && currentUser) syncNow(); });
         boot();
